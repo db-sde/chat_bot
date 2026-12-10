@@ -733,13 +733,41 @@
       })
     };
   }
+  /* Row badge for a syllabus section: "Semester 3" → S3, "Year 2" → Y2. Anything
+     else (e.g. "Core subjects") falls back to its row number, never a made-up "S1". */
+  var SYLLABUS_UNITS = {
+    semester: { letter: 'S', one: 'semester', many: 'semesters' },
+    sem:      { letter: 'S', one: 'semester', many: 'semesters' },
+    year:     { letter: 'Y', one: 'year',     many: 'years' },
+    term:     { letter: 'T', one: 'term',     many: 'terms' },
+    trimester:{ letter: 'T', one: 'trimester', many: 'trimesters' },
+    quarter:  { letter: 'Q', one: 'quarter',  many: 'quarters' }
+  };
+  function syllabusUnitOf(title) {
+    var m = /^(semester|sem|year|term|trimester|quarter)\b\.?\s*[-–:#]?\s*(\d+)/i.exec(String(title || '').trim());
+    return m ? { unit: SYLLABUS_UNITS[m[1].toLowerCase()], number: m[2] } : null;
+  }
+  function pluralize(count, one, many) { return count + ' ' + (count === 1 ? one : many); }
   function syllabusFromBundle(d) {
     var entity = (state.guideBundle || {}).entity || {};
     var semesters = d.semesters || [];
+    var parsed = semesters.map(function (s) { return syllabusUnitOf(s.title); });
+    /* "4 semesters" only when every row really is one; otherwise a neutral count. */
+    var sameUnit = parsed.length && parsed.every(function (p) { return p && p.unit === parsed[0].unit; });
+    var label = sameUnit
+      ? pluralize(semesters.length, parsed[0].unit.one, parsed[0].unit.many)
+      : pluralize(semesters.length, 'section', 'sections');
+    var subjects = semesters.reduce(function (sum, s) { return sum + (s.items || []).length; }, 0);
     return {
       title: (entity.name ? entity.name + ' · Syllabus' : 'Syllabus'),
-      meta: semesters.length + (semesters.length === 1 ? ' section' : ' sections'),
+      meta: label + (subjects > semesters.length ? ' · ' + pluralize(subjects, 'subject', 'subjects') : ''),
       items: semesters.map(function (s, i) {
-        return { n: 'S' + (i + 1), title: s.title || ('Semester ' + (i + 1)), subs: s.items || [] };
+        var hit = parsed[i];
+        return {
+          n: hit ? hit.unit.letter + hit.number : String(i + 1),
+          title: s.title || ('Section ' + (i + 1)),
+          subs: s.items || []
+        };
       })
-    };}
+    };
+  }

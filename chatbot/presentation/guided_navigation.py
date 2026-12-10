@@ -7,12 +7,13 @@ used by chat responses, and never invoke NLU, resolution, routing, or an LLM.
 
 from __future__ import annotations
 
+import copy
 import re
 from collections.abc import Iterable, Mapping
 from contextlib import suppress
 from typing import Any
 
-from data.accessor import safe_get
+from data.accessor import entity_memo, safe_get, snapshot_memo
 from response.cards import (
     catalog_get_entity,
     clean_text,
@@ -21,6 +22,7 @@ from response.cards import (
     iter_catalog_entities,
 )
 from response.catalog_facts import accreditation_items
+from response.richtext import extract_steps, extract_syllabus_sections
 
 from .cards import build_comparison_card, build_entity_card
 
@@ -75,6 +77,13 @@ def _specialization_name(entity: Any) -> str:
 
 
 def _entity_terms(entity: Any, catalog: Any) -> set[str]:
+    # Callers only read the returned set, so one frozen copy per entity is shared.
+    return entity_memo(
+        catalog, entity, "guided_terms", lambda: frozenset(_build_entity_terms(entity, catalog))
+    )
+
+
+def _build_entity_terms(entity: Any, catalog: Any) -> set[str]:
     values: list[Any] = [
         safe_get(entity, "id", None),
         safe_get(entity, "slug", None),
@@ -128,10 +137,14 @@ def _matches(entity: Any, value: str | None, catalog: Any) -> bool:
 
 
 def _entities(catalog: Any, page_type: str | None = None) -> list[Any]:
-    entities = iter_catalog_entities(catalog)
-    if page_type:
-        entities = [entity for entity in entities if entity_page_type(entity) == page_type]
-    return sorted(entities, key=lambda entity: (_entity_id(entity).casefold(),))
+    def build() -> tuple[Any, ...]:
+        entities = iter_catalog_entities(catalog)
+        if page_type:
+            entities = [entity for entity in entities if entity_page_type(entity) == page_type]
+        return tuple(sorted(entities, key=lambda entity: (_entity_id(entity).casefold(),)))
+
+    # Sorted once per catalog snapshot; every caller gets its own list copy.
+    return list(snapshot_memo(catalog, ("guided_entities", page_type), build))
 
 
 def _linked(entity: Any, path: str, catalog: Any) -> Any:
@@ -273,7 +286,15 @@ def _resolve_context_entity(
 
 
 def _card(entity: Any, catalog: Any) -> dict[str, Any]:
-    return build_entity_card(entity, catalog).model_dump(mode="json")
+    # Built once per catalog snapshot; a deep copy keeps callers from sharing state.
+    return copy.deepcopy(
+        entity_memo(
+            catalog,
+            entity,
+            "guided_card",
+            lambda: build_entity_card(entity, catalog).model_dump(mode="json"),
+        )
+    )
 
 
 def _entity_sort_name(entity: Any) -> str:
@@ -294,14 +315,32 @@ def _card_list(entities: Iterable[Any], catalog: Any, *, limit: int = 8) -> list
 
 
 def _courses_for_university(catalog: Any, university: Any) -> list[Any]:
-    return [
-        entity
-        for entity in _entities(catalog, "course")
-        if _same_university(entity, university, catalog)
-    ]
+    return list(
+        entity_memo(
+            catalog,
+            university,
+            "guided_courses_for_university",
+            lambda: tuple(
+                entity
+                for entity in _entities(catalog, "course")
+                if _same_university(entity, university, catalog)
+            ),
+        )
+    )
 
 
 def _specializations_for_course(catalog: Any, course: Any) -> list[Any]:
+    return list(
+        entity_memo(
+            catalog,
+            course,
+            "guided_specializations_for_course",
+            lambda: tuple(_build_specializations_for_course(catalog, course)),
+        )
+    )
+
+
+def _build_specializations_for_course(catalog: Any, course: Any) -> list[Any]:
     result: list[Any] = []
     for entity in _entities(catalog, "specialization"):
         linked_reference = clean_text(safe_get(entity, "linked_course", None))
@@ -530,9 +569,14 @@ def _syllabus_sections(entity: Any) -> list[dict[str, Any]]:
                 )
             if items:
                 sections.append({"title": title, "items": _distinct(items)})
-    content = clean_text(safe_get(entity, "syllabus_content", None), max_chars=2400)
-    if not sections and content:
-        sections.append({"title": "Published syllabus", "items": [content]})
+    if not sections:
+        # WordPress publishes the syllabus as rich text. Keep its headings and lists
+        # (semesters / subjects) instead of flattening it to one paragraph.
+        heading = clean_text(safe_get(entity, "syllabus_heading", None))
+        sections = extract_syllabus_sections(
+            safe_get(entity, "syllabus_content", None),
+            default_title=heading or "Curriculum",
+        )
     return sections
 
 
@@ -646,13 +690,8 @@ def _admission_info(entity: Any, catalog: Any) -> dict[str, Any]:
     sources = _relation_chain(entity, catalog)
     steps: list[str] = []
     for source in sources:
-        steps = _string_values(
-            safe_get(source, "admission_steps", None),
-            "step",
-            "label",
-            "title",
-            "text",
-        )
+        # Rich text / newline text / list of strings or objects -> one clean step each.
+        steps = extract_steps(safe_get(source, "admission_steps", None))
         if steps:
             break
     fee_note = _first_text(sources, "admission_fee_note")
@@ -690,20 +729,73 @@ def _overview_info(entity: Any) -> dict[str, Any]:
     }
 
 
-def _validity_info(entity: Any, catalog: Any) -> dict[str, Any]:
-    candidates = [entity] if entity is not None else _entities(catalog)
-    values = _distinct(
-        clean_text(safe_get(candidate, "validity", None))
-        for candidate in candidates
-        if candidate is not None
+_AFFIRMATIVE = {"true", "yes", "y", "approved"}
+
+
+def _validity_approvals(source: Any) -> list[str]:
+    """Approval statements for one record, including a bare ``ugc_approved: true``.
+
+    ``accreditation_items`` skips boolean-ish UGC flags (they carry no wording), but the
+    chip layer counts them as "published", so the answer has to say something for them.
+    """
+
+    items = accreditation_items(source)
+    affirmed = any(
+        flag is True or (isinstance(flag, str) and flag.strip().casefold() in _AFFIRMATIVE)
+        for flag in (
+            safe_get(source, "ugc_approved", None),
+            safe_get(source, "ugc_status", None),
+        )
     )
+    if affirmed and not any("ugc" in item.casefold() for item in items):
+        items.insert(0, "UGC approved")
+    return items
+
+
+def _validity_info(entity: Any, catalog: Any) -> dict[str, Any]:
+    """Answer "is this degree valid?" from everything the chip is gated on.
+
+    The chip appears when any of ``validity``, ``certificate_description``,
+    ``accreditations``, ``ugc_approved`` or ``ugc_status`` is published on the record, its
+    course or its university (see ``presentation.chips``). The answer must read the same
+    fields from the same records; reading only ``validity`` on the record itself left a
+    visible chip that answered "not published".
+    """
+
+    if entity is None:  # homepage: any published validity statement in the catalog
+        values = _distinct(
+            clean_text(safe_get(candidate, "validity", None))
+            for candidate in _entities(catalog)
+            if candidate is not None
+        )
+        return {
+            "available": bool(values),
+            "content": values[0] if values else None,
+            "certificate": None,
+            "items": [],
+        }
+
+    chain = _relation_chain(entity, catalog)
+    statement = _first_text(chain, "validity")
+    certificate = _first_text(chain, "certificate_description")
+    items = _distinct(item for source in chain for item in _validity_approvals(source))
+    content = statement or certificate
     return {
-        "available": bool(values),
-        "content": values[0] if values else None,
+        "available": bool(content or items),
+        "content": content,
+        # Only a second, different statement is worth showing separately.
+        "certificate": certificate if statement and certificate != statement else None,
+        "items": items,
     }
 
 
 def _info(entity: Any, catalog: Any) -> dict[str, Any]:
+    return copy.deepcopy(
+        entity_memo(catalog, entity, "guided_info", lambda: _build_info(entity, catalog))
+    )
+
+
+def _build_info(entity: Any, catalog: Any) -> dict[str, Any]:
     return {
         "fees": _fee_info(entity, catalog),
         "eligibility": _eligibility_info(entity, catalog),

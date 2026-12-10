@@ -7,9 +7,11 @@ import hashlib
 import logging
 import re
 import time
+from collections import OrderedDict
 from typing import Any
 
 from redis.asyncio import Redis
+from redis.exceptions import ResponseError
 
 from config import Settings, get_settings
 
@@ -35,16 +37,23 @@ class SessionStore:
         timeout_seconds: float | None = None,
         redis_client: Any | None = None,
         settings: Settings | None = None,
+        memory_max_sessions: int = 10_000,
     ) -> None:
         config = settings or get_settings()
         self.ttl_seconds = ttl_seconds or config.session_ttl_seconds
         self.key_prefix = key_prefix if key_prefix is not None else config.redis_key_prefix
         self.timeout_seconds = timeout_seconds or config.redis_timeout_seconds
-        self._memory: dict[str, tuple[float, str]] = {}
+        # Insertion/recency ordered so the oldest entries can be evicted. Without a cap
+        # the mirror grows with every session id a client ever sends (sessions that are
+        # never read again are never expired), which is a slow memory leak and a cheap
+        # way to exhaust the process.
+        self._memory: OrderedDict[str, tuple[float, str]] = OrderedDict()
+        self._memory_max = max(1, memory_max_sessions)
         self._memory_lock = asyncio.Lock()
         self._one_time_claims: set[str] = set()
         self._claim_lock = asyncio.Lock()
         self._redis_failed = False
+        self._getex_unsupported = False
         self._owns_redis = redis_client is None
 
         effective_url = redis_url if redis_url is not None else config.redis_url
@@ -128,6 +137,7 @@ class SessionStore:
                 self._memory.pop(session_id, None)
                 return None
             self._memory[session_id] = (now + self.ttl_seconds, raw)
+            self._memory.move_to_end(session_id)
         try:
             return self._deserialize(raw)
         except Exception as error:
@@ -136,17 +146,49 @@ class SessionStore:
                 self._memory.pop(session_id, None)
             return None
 
-    async def _memory_set(self, state: ConversationState) -> None:
-        raw = self._serialize(state)
+    async def _memory_set_raw(self, session_id: str, raw: str) -> None:
+        """Store already-serialized state and enforce the memory bound."""
+
         async with self._memory_lock:
-            self._memory[state.session_id] = (
-                time.monotonic() + self.ttl_seconds,
-                raw,
-            )
+            now = time.monotonic()
+            self._memory[session_id] = (now + self.ttl_seconds, raw)
+            self._memory.move_to_end(session_id)
+            # Drop expired entries first (oldest-first, so this stops at the first live
+            # one), then evict least-recently-used entries beyond the cap.
+            while self._memory:
+                oldest_id, (expires_at, _) = next(iter(self._memory.items()))
+                if expires_at > now and len(self._memory) <= self._memory_max:
+                    break
+                self._memory.pop(oldest_id, None)
+
+    async def _memory_set(self, state: ConversationState) -> None:
+        await self._memory_set_raw(state.session_id, self._serialize(state))
 
     async def _memory_delete(self, session_id: str) -> None:
         async with self._memory_lock:
             self._memory.pop(session_id, None)
+
+    async def _read_and_touch(self, key: str) -> str | bytes | None:
+        """Read a key and slide its TTL, in one Redis round trip when possible.
+
+        ``GETEX`` needs Redis 6.2+ (and a client that exposes it). When it is not
+        available this falls back to GET followed by EXPIRE. A failed TTL refresh is
+        best-effort: the record was read successfully, so it is returned rather than
+        discarded, while the store moves to its sticky memory fallback.
+        """
+
+        if not self._getex_unsupported:
+            try:
+                return await self._redis.getex(key, ex=self.ttl_seconds)
+            except (ResponseError, AttributeError):
+                self._getex_unsupported = True
+        raw = await self._redis.get(key)
+        if raw is not None:
+            try:
+                await self._redis.expire(key, self.ttl_seconds)
+            except Exception as error:
+                self._fall_back("TTL refresh", error)
+        return raw
 
     async def get(self, session_id: str) -> ConversationState | None:
         """Return state and refresh its TTL; missing/corrupt data returns ``None``."""
@@ -156,7 +198,7 @@ class SessionStore:
         if not self.using_memory:
             try:
                 key = self._key(session_id)
-                raw = await self._redis.get(key)
+                raw = await self._read_and_touch(key)
             except Exception as error:
                 self._fall_back("read", error)
             else:
@@ -170,16 +212,11 @@ class SessionStore:
                     await self._memory_delete(session_id)
                     return None
                 # Keep a warm mirror so an eventual Redis outage does not reset an
-                # in-flight conversation on the first failed read.
-                await self._memory_set(value)
-                try:
-                    await self._redis.expire(key, self.ttl_seconds)
-                except Exception as error:
-                    # A TTL refresh is best-effort. The record was read successfully,
-                    # so preserve it while moving to the sticky memory fallback instead
-                    # of discarding focus mid-conversation.
-                    self._fall_back("TTL refresh", error)
-                    await self._memory_set(value)
+                # in-flight conversation on the first failed read. The raw payload is
+                # reused as-is: re-serializing it would just repeat work.
+                await self._memory_set_raw(
+                    session_id, raw.decode("utf-8") if isinstance(raw, bytes) else raw
+                )
                 return value
         return await self._memory_get(session_id)
 
@@ -205,18 +242,15 @@ class SessionStore:
         else:
             raise TypeError("set() requires a ConversationState")
 
+        raw = self._serialize(value)
         if not self.using_memory:
             try:
-                await self._redis.set(
-                    self._key(value.session_id),
-                    self._serialize(value),
-                    ex=self.ttl_seconds,
-                )
-                await self._memory_set(value)
+                await self._redis.set(self._key(value.session_id), raw, ex=self.ttl_seconds)
+                await self._memory_set_raw(value.session_id, raw)
                 return
             except Exception as error:
                 self._fall_back("write", error)
-        await self._memory_set(value)
+        await self._memory_set_raw(value.session_id, raw)
 
     save = set
 

@@ -12,9 +12,17 @@ from collections.abc import Iterable, Mapping
 from html import unescape
 from typing import Any
 
-from data.accessor import safe_get
+from pydantic import BaseModel
+
+from data.accessor import entity_memo, model_has_any, safe_get, snapshot_memo
 
 _TAG_RE = re.compile(r"<[^>]+>")
+# Inline formatting does not separate words: "<strong>non-refundable</strong>." is one
+# token. Replacing it with a space produced "non-refundable ." in answers.
+_INLINE_TAG_RE = re.compile(
+    r"</?(?:strong|b|em|i|u|span|a|small|mark|sup|sub|font|abbr|cite|code)(?:\s[^>]*)?>",
+    re.IGNORECASE,
+)
 _SPACE_RE = re.compile(r"\s+")
 _NUMBER_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
@@ -46,7 +54,7 @@ def clean_text(value: Any, *, max_chars: int | None = None) -> str:
 
     if not has_value(value):
         return ""
-    text = unescape(_TAG_RE.sub(" ", str(value)))
+    text = unescape(_TAG_RE.sub(" ", _INLINE_TAG_RE.sub("", str(value))))
     text = _SPACE_RE.sub(" ", text).strip()
     if max_chars and len(text) > max_chars:
         shortened = text[: max_chars - 1].rsplit(" ", 1)[0].rstrip(" ,;:")
@@ -225,12 +233,19 @@ def format_inr(value: float) -> str:
     return f"{sign}INR {grouped}"
 
 
+_CONTAINER_KEYS = ("data", "entity", "payload", "envelope", "document")
+
+
 def unwrap_catalog_record(record: Any) -> Any:
     """Unwrap common catalog-record containers without directly reading entity data."""
 
     if record is None:
         return None
-    for path in ("data", "entity", "payload", "envelope", "document"):
+    # A validated catalog entity is already the record. Skipping the container probes
+    # matters: this runs for every entity on every catalog scan.
+    if isinstance(record, BaseModel) and not model_has_any(record, _CONTAINER_KEYS):
+        return record
+    for path in _CONTAINER_KEYS:
         candidate = safe_get(record, path, None)
         if has_value(candidate):
             return candidate
@@ -270,8 +285,21 @@ def catalog_get_entity(catalog: Any, entity_id: Any) -> Any:
 
 
 def iter_catalog_entities(catalog: Any) -> list[Any]:
-    """Return a snapshot of all in-memory entities exposed by a catalog."""
+    """Return a snapshot of all in-memory entities exposed by a catalog.
 
+    The unwrapped list is cached per catalog snapshot; callers get their own list copy.
+    """
+
+    if catalog is None:
+        return []
+    return list(
+        snapshot_memo(
+            catalog, "iter_catalog_entities", lambda: tuple(_iter_catalog_entities(catalog))
+        )
+    )
+
+
+def _iter_catalog_entities(catalog: Any) -> list[Any]:
     if catalog is None:
         return []
 
@@ -339,6 +367,23 @@ def related_specialization_names(
 ) -> list[str]:
     """Find specialization labels related by publisher links/provider/category."""
 
+    return list(
+        entity_memo(
+            catalog,
+            entity,
+            "related_specialization_names",
+            lambda: tuple(_related_specialization_names(entity, catalog, limit=limit)),
+            limit,
+        )
+    )
+
+
+def _related_specialization_names(
+    entity: Any,
+    catalog: Any,
+    *,
+    limit: int = 8,
+) -> list[str]:
     result: list[str] = []
     seen: set[str] = set()
 

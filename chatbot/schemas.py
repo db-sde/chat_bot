@@ -40,7 +40,7 @@ class CardDetails(TransportModel):
 
     description: str | None = None
     accreditations: list[str] = Field(default_factory=list)
-    admission_steps: str | None = None
+    admission_steps: list[str] | str | None = None
     reviews: list[CardReview] = Field(default_factory=list)
     faqs: list[CardFAQ] = Field(default_factory=list)
     average_rating: float | None = None

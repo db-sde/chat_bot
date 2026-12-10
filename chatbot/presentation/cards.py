@@ -23,6 +23,7 @@ from response.catalog_facts import (
     ranking_items,
     specialization_items,
 )
+from response.richtext import extract_steps
 from schemas import (
     CardDetails,
     CardFact,
@@ -132,18 +133,10 @@ def _card_details(entity: Any, catalog: Any = None) -> CardDetails | None:
         if linked is not None:
             accreditations.extend(accreditation_items(linked))
     accreditations = list(dict.fromkeys(accreditations))
-    raw_steps = safe_get(entity, "admission_steps", None)
-    if isinstance(raw_steps, Iterable) and not isinstance(raw_steps, (str, bytes, Mapping)):
-        admission_steps = "\n".join(
-            f"{index}. {clean_text(step)}"
-            for index, step in enumerate(raw_steps, start=1)
-            if clean_text(step)
-        ) or None
-    else:
-        admission_steps = optional_text(
-            first_value(entity, "admission_steps", "admission_fee_note", default=None),
-            max_chars=2400,
-        )
+    # Ordered, marker-free steps: the widget numbers them itself. (Sending "1. text"
+    # produced a "1" badge next to "1. text", and a lone fee note used to be shown as
+    # step one.)
+    admission_steps = extract_steps(safe_get(entity, "admission_steps", None)) or None
 
     reviews: list[CardReview] = []
     for review in safe_get(entity, "reviews", []) or []:

@@ -264,6 +264,8 @@ def test_every_rendered_class_exists_in_the_approved_stylesheet() -> None:
         # dynamic label-for ids on the inline lead form inputs (§3), not classes
         "db-lead-name-",
         "db-lead-phone-",
+        # dynamic aria-controls id of a syllabus accordion panel, not a class
+        "db-sem-",
     }
     missing = used - styled - js_only
     assert not missing, f"renderer emits unstyled classes: {sorted(missing)}"

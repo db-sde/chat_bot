@@ -9,8 +9,9 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from collections.abc import Iterable, Mapping, MutableMapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, MutableMapping, Sequence
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Any
 
 from pydantic import BaseModel
@@ -57,33 +58,52 @@ def normalize_category(value: object) -> str:
     return tokens[0] if len(tokens) == 1 else " ".join(tokens)
 
 
+@lru_cache(maxsize=8192)
+def _split_path(path: str) -> tuple[str, ...]:
+    """Split a dotted/bracket path once; call sites pass the same constant strings."""
+
+    normalized = _BRACKET_TOKEN.sub(
+        lambda match: "." + next(
+            group for group in match.groups() if group is not None
+        ).strip(),
+        path,
+    )
+    return tuple(part for part in normalized.split(".") if part != "")
+
+
 def _parts(path: str | int | Sequence[str | int] | None) -> list[str | int]:
     if path is None or path == "":
         return []
     if isinstance(path, int):
         return [path]
     if isinstance(path, str):
-        normalized = _BRACKET_TOKEN.sub(
-            lambda match: "." + next(
-                group for group in match.groups() if group is not None
-            ).strip(),
-            path,
-        )
-        return [part for part in normalized.split(".") if part != ""]
+        return list(_split_path(path))
     if isinstance(path, Sequence):
         return list(path)
     return []
 
 
+@lru_cache(maxsize=None)
+def _alias_index(model_type: type[BaseModel]) -> dict[str, str]:
+    """Map every alias/serialization alias to its field name for one model class."""
+
+    index: dict[str, str] = {}
+    for name, field in model_type.model_fields.items():
+        for alias in (field.alias, field.serialization_alias):
+            if alias:
+                index.setdefault(alias, name)
+    return index
+
+
 def _model_value(model: BaseModel, part: str | int) -> Any:
     if not isinstance(part, str):
         return _MISSING
-    fields = type(model).model_fields
-    if part in fields:
+    model_type = type(model)
+    if part in model_type.model_fields:
         return getattr(model, part, _MISSING)
-    for name, field in fields.items():
-        if field.alias == part or field.serialization_alias == part:
-            return getattr(model, name, _MISSING)
+    name = _alias_index(model_type).get(part)
+    if name is not None:
+        return getattr(model, name, _MISSING)
     extra = model.model_extra or {}
     return extra.get(part, _MISSING)
 
@@ -111,6 +131,34 @@ def _step(value: Any, part: str | int) -> Any:
         except Exception:
             return _MISSING
     return _MISSING
+
+
+def model_has_any(model: BaseModel, names: Sequence[str]) -> bool:
+    """Return whether a model exposes any of ``names`` (field, alias or extra)."""
+
+    return any(_model_value(model, name) is not _MISSING for name in names)
+
+
+def snapshot_memo(catalog: Any, key: Any, factory: Callable[[], Any]) -> Any:
+    """Memoize a pure function of the catalog snapshot when the catalog supports it.
+
+    Test doubles and plain mappings do not set ``_supports_snapshot_memo`` and simply
+    recompute, so callers never need to branch on the catalog type.
+    """
+
+    if getattr(catalog, "_supports_snapshot_memo", False) is True:
+        return catalog.memo(key, factory)
+    return factory()
+
+
+def entity_memo(
+    catalog: Any, entity: Any, name: str, factory: Callable[[], Any], *extra: Any
+) -> Any:
+    """Memoize ``factory`` per catalog-owned entity (see ``CatalogStore.entity_memo``)."""
+
+    if getattr(catalog, "_supports_snapshot_memo", False) is True:
+        return catalog.entity_memo(entity, name, factory, *extra)
+    return factory()
 
 
 def safe_get(

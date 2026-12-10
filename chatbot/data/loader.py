@@ -7,7 +7,8 @@ import json
 import logging
 import re
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from collections.abc import Callable
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
@@ -48,13 +49,19 @@ class EntityMetadata(BaseModel):
 
 @dataclass(frozen=True)
 class CatalogSnapshot:
-    """A complete catalog view published to readers in one assignment."""
+    """A complete catalog view published to readers in one assignment.
+
+    ``memo`` holds values derived purely from this snapshot (sorted lists, relation
+    lookups, built cards). A sync publishes a *new* snapshot, so a stale derived
+    value can never outlive the data it was computed from.
+    """
 
     entities: dict[str, CatalogEntity]
     metadata: dict[str, EntityMetadata]
     slug_to_id: dict[str, str]
     version: int = 0
     last_updated: str | None = None
+    memo: dict[Any, Any] = field(default_factory=dict, compare=False, repr=False)
 
 
 def _slugify(value: str) -> str:
@@ -141,6 +148,8 @@ def _unwrap_record(record: Mapping[str, Any]) -> dict[str, Any]:
 class CatalogStore:
     """Process-wide, read-only catalog with O(1) id/slug retrieval."""
 
+    _supports_snapshot_memo = True
+
     def __init__(
         self,
         *,
@@ -176,9 +185,48 @@ class CatalogStore:
     @property
     def by_slug(self) -> dict[str, CatalogEntity]:
         snapshot = self._snapshot
-        return {
-            slug: snapshot.entities[entity_id] for slug, entity_id in snapshot.slug_to_id.items()
-        }
+        return self.memo(
+            "by_slug",
+            lambda: {
+                slug: snapshot.entities[entity_id]
+                for slug, entity_id in snapshot.slug_to_id.items()
+            },
+        )
+
+    def memo(self, key: Any, factory: Callable[[], Any]) -> Any:
+        """Return a value derived from the current snapshot, computing it once.
+
+        ``factory`` must be a pure function of the snapshot. Concurrent first calls
+        may both compute; the results are equal, so last-writer-wins is harmless.
+        """
+
+        cache = self._snapshot.memo
+        try:
+            return cache[key]
+        except KeyError:
+            value = cache[key] = factory()
+            return value
+
+    def entity_memo(
+        self,
+        entity: Any,
+        name: str,
+        factory: Callable[[], Any],
+        *extra: Any,
+    ) -> Any:
+        """Memoize ``factory`` per catalog entity.
+
+        Only objects that are *this snapshot's own* entities are cached; a transient
+        or foreign object falls through to ``factory()`` so it can never be served a
+        value computed for a different entity.
+        """
+
+        snapshot = self._snapshot
+        ids = self.memo("_entity_ids", lambda: {id(e): i for i, e in snapshot.entities.items()})
+        entity_id = ids.get(id(entity))
+        if entity_id is None or snapshot.entities.get(entity_id) is not entity:
+            return factory()
+        return self.memo((name, entity_id, *extra), factory)
 
     @property
     def version(self) -> int:

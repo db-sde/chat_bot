@@ -248,10 +248,17 @@
     };
     var body = { title: titles[handler] || 'Published information' };
     if (handler === 'get_approvals') body.tags = data.items || [];
+    else if (handler === 'get_validity') {
+      /* The statement leads; UGC/NAAC approvals back it up as tags; any second
+         certificate wording is a footnote. */
+      body.text = data.content || '';
+      body.tags = data.items || [];
+      body.note = data.certificate || '';
+    }
     else if (handler === 'get_admission_steps') {
       var steps = data.steps;
       body.steps = Array.isArray(steps) ? steps : (steps ? String(steps).split(/\n+/).filter(Boolean) : []);
-      body.text = data.fee_note || '';
+      body.note = data.fee_note || '';
     } else if (handler === 'get_placement_support') {
       /* Placement publishes flags rather than prose. */
       body.text = data.content || '';
@@ -262,7 +269,7 @@
     } else {
       body.text = data.why_choose || data.description || data.content || data.summary || data.text || '';
     }
-    if (!body.text && !(body.tags || []).length && !(body.steps || []).length) return null;
+    if (!body.text && !body.note && !(body.tags || []).length && !(body.steps || []).length) return null;
     return { kind: 'published', info: body };
   }
 
@@ -793,11 +800,22 @@
     else { state.compare = state.compare.concat([card]); }
     render();
   }
+  /* Toggle one accordion row in place. A full render() would rebuild the entire
+     transcript for a single disclosure and fight the reader's scroll position. */
   function toggleAcc(mid, i) {
     var key = mid+':'+i;
     var cur = state.acc[key] !== undefined ? state.acc[key] : (i===0);
     state.acc[key] = !cur;
-    render();
+    var trigger = windowEl && windowEl.querySelector(
+      '[data-action="toggleAcc"][data-mid="'+mid+'"][data-idx="'+i+'"]'
+    );
+    if (!trigger) { render(); return; }
+    var item = trigger.closest('.db-sem-item');
+    var panel = item && item.querySelector('.db-sem-subs');
+    if (!item || !panel) { render(); return; }
+    item.classList.toggle('is-open', !cur);
+    trigger.setAttribute('aria-expanded', !cur ? 'true' : 'false');
+    panel.hidden = cur;
   }
   /* Never claim success before the backend confirms it. */
   function submitLead(id) {

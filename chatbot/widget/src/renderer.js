@@ -292,27 +292,27 @@
       }).join('')) : '')
     );
   }
+  /* Open/closed is a CSS state (.is-open), not inline colours, so the accordion can
+     be toggled in place (see toggleAcc) without rebuilding the whole transcript. */
   function renderSyllabus(sy, mid) {
     return div('db-syllabus',
       div('db-syllabus-head', div('db-syllabus-title',esc(sy.title))+div('db-syllabus-meta',esc(sy.meta))) +
       sy.items.map(function(it, i){
         var key = mid+':'+i;
         var open = state.acc[key] !== undefined ? state.acc[key] : (i===0);
-        var numBg = open ? '#0E1F3D' : '#F3F4F6';
-        var numColor = open ? '#fff' : '#0E1F3D';
-        var headBg = open ? '#F7F8FA' : '#fff';
-        var chevRotate = open ? 'rotate(180deg)' : 'rotate(0deg)';
-        return div('db-sem-item',
-          btn('db-sem-toggle', 
+        var panelId = 'db-sem-' + mid + '-' + i;
+        return div('db-sem-item' + (open ? ' is-open' : ''),
+          btn('db-sem-toggle',
             div('db-sem-toggle-inner',
-              div('db-sem-num',esc(it.n),'style="background:'+numBg+';color:'+numColor+'"') +
+              div('db-sem-num',esc(it.n)) +
               div('db-sem-title',esc(it.title))
             ) +
-            e('span','db-sem-chevron',SVG.chevGray,'style="display:inline-flex;transform:'+chevRotate+'"'),
+            e('span','db-sem-count',esc(pluralize(it.subs.length,'subject','subjects'))) +
+            e('span','db-sem-chevron',SVG.chevGray),
             '',
-            'data-action="toggleAcc" data-mid="'+mid+'" data-idx="'+i+'" style="background:'+headBg+'"'
+            'type="button" data-action="toggleAcc" data-mid="'+esc(mid)+'" data-idx="'+i+'" aria-expanded="'+(open?'true':'false')+'" aria-controls="'+esc(panelId)+'"'
           ) +
-          (open ? div('db-sem-subs', it.subs.map(function(s){return div('db-sem-sub',div('db-sub-dot')+' '+esc(s));}).join('')) : '')
+          div('db-sem-subs', it.subs.map(function(s){return div('db-sem-sub',div('db-sub-dot')+e('span','db-sem-sub-text',esc(s)));}).join(''), 'id="'+esc(panelId)+'"'+(open?'':' hidden'))
         );
       }).join('')
     );
@@ -343,17 +343,20 @@
   }
 
   function renderPublished(v) {
+    var hasSteps = (v.steps || []).length;
     return div('db-info-card',
       div('db-info-card-title', esc(v.title)) +
       (v.text ? div('db-info-card-body', esc(v.text)) : '') +
       ((v.tags || []).length
         ? div('db-accr-tags', v.tags.map(function (t) { return e('span','db-accr-tag',esc(t)); }).join(''))
         : '') +
-      ((v.steps || []).length
-        ? div('db-admission-steps', v.steps.map(function (t, i) {
-            return div('db-admission-step', div('db-step-num', String(i+1)) + div('db-step-text', esc(t)));
+      (hasSteps
+        ? e('ol','db-admission-steps', v.steps.map(function (t) {
+            return e('li','db-admission-step', div('db-step-num','') + div('db-step-text', esc(t)));
           }).join(''))
-        : '')
+        : '') +
+      /* A caveat belongs after the steps it qualifies, not before them. */
+      (v.note ? div('db-info-note', esc(v.note)) : '')
     );
   }
 
@@ -626,7 +629,7 @@
     var sections = [];
     if (d.hero) sections.push(div('db-info-card', div('db-info-card-body',esc(d.hero))));
     if (d.accr.length) sections.push(div('db-info-card', div('db-info-card-title','Accreditations') + div('db-accr-tags', d.accr.map(function(a){return e('span','db-accr-tag',esc(a));}).join(''))));
-    if (d.steps.length) sections.push(div('db-info-card', div('db-info-card-title','Admission steps') + div('db-admission-steps', d.steps.map(function(s){return div('db-admission-step',div('db-step-num',esc(s.n))+div('db-step-text',esc(s.t)));}).join(''))));
+    if (d.steps.length) sections.push(div('db-info-card', div('db-info-card-title','Admission steps') + e('ol','db-admission-steps', d.steps.map(function(s){return e('li','db-admission-step',div('db-step-num','')+div('db-step-text',esc(s.t)));}).join(''))));
     if (d.reviews.length) sections.push(div('db-info-card', div('db-info-card-title','What learners say') + div('db-review-items', d.reviews.map(function(r){return div('',div('db-review-name',esc(r.n))+div('db-review-text',esc(r.t)));}).join(''))));
     if (d.faqs.length) sections.push(div('db-info-card', div('db-info-card-title','FAQs') + div('db-faq-items', d.faqs.map(function(f){return div('',div('db-faq-q',esc(f.q))+div('db-faq-a',esc(f.a)));}).join(''))));
     return '<div id="db-details" role="dialog" aria-modal="true" aria-label="'+esc(d.title)+' details">'+

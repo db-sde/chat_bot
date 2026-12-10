@@ -1095,8 +1095,9 @@
   font-size: 11px;
   color: #4B5563;
   font-family: 'JetBrains Mono', 'Courier New', monospace;
-  white-space: nowrap;
+  text-align: right;
 }
+.db-syllabus-title { min-width: 0; overflow-wrap: anywhere; }
 .db-sem-item { border-top: 1px solid #F3F4F6; }
 .db-sem-toggle {
   width: 100%;
@@ -1109,16 +1110,23 @@
   cursor: pointer;
   font-family: inherit;
   text-align: left;
+  background: #fff;
   transition: background .15s ease;
 }
+.db-sem-item.is-open > .db-sem-toggle { background: #F7F8FA; }
+.db-sem-toggle:focus-visible { outline: 2px solid #0E1F3D; outline-offset: -2px; }
 .db-sem-toggle-inner {
   display: flex;
   align-items: center;
   gap: 11px;
+  min-width: 0;
+  flex: 1;
 }
 .db-sem-num {
-  width: 26px;
+  min-width: 26px;
   height: 26px;
+  padding: 0 4px;
+  box-sizing: border-box;
   border-radius: 7px;
   font-size: 11px;
   font-weight: 600;
@@ -1127,32 +1135,50 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  background: #F3F4F6;
+  color: #0E1F3D;
+  transition: background .15s ease, color .15s ease;
 }
+.db-sem-item.is-open .db-sem-num { background: #0E1F3D; color: #fff; }
 .db-sem-title {
   font-size: 13px;
   font-weight: 500;
   color: #0E1F3D;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.db-sem-count {
+  font-size: 11px;
+  color: #6B7280;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .db-sem-chevron {
+  display: inline-flex;
   transition: transform .18s ease;
   flex-shrink: 0;
 }
+.db-sem-item.is-open .db-sem-chevron { transform: rotate(180deg); }
 .db-sem-subs {
   padding: 2px 16px 14px 53px;
   display: flex;
   flex-direction: column;
   gap: 9px;
 }
+.db-sem-subs[hidden] { display: none; }
 .db-sem-sub {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 9px;
   font-size: 12.5px;
+  line-height: 1.45;
   color: #4B5563;
 }
+.db-sem-sub-text { min-width: 0; overflow-wrap: anywhere; }
 .db-sub-dot {
   width: 5px;
   height: 5px;
+  margin-top: 7px;
   border-radius: 50%;
   background: #E84010;
   flex-shrink: 0;
@@ -1578,15 +1604,34 @@
   padding: 5px 11px;
   border-radius: 20px;
 }
+/* Numbered steps. The <ol> owns the numbering (counter) so the number is never part
+   of the text, and a connector line ties the steps into one sequence. */
 .db-admission-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  counter-reset: db-step;
 }
 .db-admission-step {
+  position: relative;
   display: flex;
   gap: 11px;
   align-items: flex-start;
+  padding-bottom: 14px;
+  counter-increment: db-step;
+}
+.db-admission-step:last-child { padding-bottom: 0; }
+.db-admission-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 24px;
+  bottom: 2px;
+  width: 2px;
+  border-radius: 1px;
+  background: #E5E7EB;
 }
 .db-step-num {
   width: 22px;
@@ -1601,10 +1646,25 @@
   justify-content: center;
   flex-shrink: 0;
 }
+.db-step-num::before { content: counter(db-step); }
 .db-step-text {
+  min-width: 0;
+  padding-top: 2px;
   font-size: 13px;
   line-height: 1.5;
   color: #111827;
+  overflow-wrap: anywhere;
+}
+/* A caveat that qualifies the content above it (fees, eligibility notes). */
+.db-info-note {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-left: 3px solid #E84010;
+  border-radius: 0 8px 8px 0;
+  background: #FFF4EF;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #4B5563;
 }
 .db-review-items {
   display: flex;

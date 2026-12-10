@@ -3,18 +3,21 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
+import hmac
 import logging
 import re
 from collections import OrderedDict
 from collections.abc import Mapping
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any
 from uuid import uuid4
 
-from fastapi import Body, FastAPI, Header, HTTPException, Request, status
+from fastapi import Body, FastAPI, Header, HTTPException, Query, Request, status
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import FileResponse, HTMLResponse, Response
 
 import logging_setup
 from analytics import (
@@ -562,6 +565,45 @@ app = FastAPI(
 )
 
 _runtime_settings = get_settings()
+# The widget is ~215 KB of text that every visitor downloads on every page; gzip cuts it
+# to roughly a sixth. Added first so it wraps the response last, after CORS headers.
+app.add_middleware(GZipMiddleware, minimum_size=1024)
+
+
+class SecurityHeadersMiddleware:
+    """Add conservative hardening headers to every HTTP response.
+
+    The API returns JSON and static widget files only, so none of these can break the
+    embed: the widget is a script tag on the host page, never an iframe of this origin.
+    """
+
+    HEADERS = (
+        (b"x-content-type-options", b"nosniff"),
+        (b"referrer-policy", b"no-referrer"),
+        (b"x-frame-options", b"DENY"),
+    )
+
+    def __init__(self, app: Any) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Any, receive: Any, send: Any) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        async def send_with_headers(message: Any) -> None:
+            if message["type"] == "http.response.start":
+                present = {name.lower() for name, _ in message.get("headers", [])}
+                message["headers"] = [
+                    *message.get("headers", []),
+                    *(h for h in self.HEADERS if h[0] not in present),
+                ]
+            await send(message)
+
+        await self.app(scope, receive, send_with_headers)
+
+
+app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_allowed_widget_origins(_runtime_settings.widget_allowed_origins),
@@ -609,24 +651,46 @@ async def serve_index():
     )
 
 
+# `no-store` made every page view on the host site re-download the whole widget. A short
+# freshness window plus revalidation keeps deploys visible within minutes while turning
+# repeat views into a body-less 304.
+WIDGET_ASSET_CACHE_CONTROL = "public, max-age=300, must-revalidate"
+
+
+def _widget_asset(request: Request, name: str, media_type: str) -> Response:
+    """Serve a widget file, answering conditional requests with 304.
+
+    Starlette's ``FileResponse`` emits an ETag but never compares it (only
+    ``StaticFiles`` does), so without this a "revalidation" re-sent the whole file.
+    """
+
+    path = WIDGET_DIR / name
+    stat = path.stat()
+    etag = (
+        '"'
+        + hashlib.md5(f"{stat.st_mtime}-{stat.st_size}".encode(), usedforsecurity=False).hexdigest()
+        + '"'
+    )
+    headers = {"Cache-Control": WIDGET_ASSET_CACHE_CONTROL, "ETag": etag}
+    offered = {
+        token.strip().removeprefix("W/")
+        for token in request.headers.get("if-none-match", "").split(",")
+    }
+    if etag in offered:
+        return Response(status_code=304, headers=headers)
+    return FileResponse(path, media_type=media_type, headers=headers, stat_result=stat)
+
+
 @app.get("/widget.js", include_in_schema=False)
 @app.get("/widget/widget.js", include_in_schema=False)
-async def widget_script() -> FileResponse:
-    return FileResponse(
-        WIDGET_DIR / "widget.js",
-        media_type="application/javascript",
-        headers={"Cache-Control": "no-store"},
-    )
+async def widget_script(request: Request) -> Response:
+    return _widget_asset(request, "widget.js", "application/javascript")
 
 
 @app.get("/widget.css", include_in_schema=False)
 @app.get("/widget/widget.css", include_in_schema=False)
-async def widget_stylesheet() -> FileResponse:
-    return FileResponse(
-        WIDGET_DIR / "widget.css",
-        media_type="text/css",
-        headers={"Cache-Control": "no-store"},
-    )
+async def widget_stylesheet(request: Request) -> Response:
+    return _widget_asset(request, "widget.css", "text/css")
 
 
 @app.get("/widget/demo.html", include_in_schema=False)
@@ -637,12 +701,12 @@ async def widget_demo() -> FileResponse:
 @app.get("/api/widget/guide/context")
 async def widget_guide_context_endpoint(
     request: Request,
-    session_id: str | None = None,
-    page_type: str | None = None,
-    university: str | None = None,
-    course: str | None = None,
-    specialization: str | None = None,
-    entity_id: str | None = None,
+    session_id: Annotated[str | None, Query(min_length=1, max_length=200)] = None,
+    page_type: Annotated[str | None, Query(max_length=100)] = None,
+    university: Annotated[str | None, Query(max_length=200)] = None,
+    course: Annotated[str | None, Query(max_length=200)] = None,
+    specialization: Annotated[str | None, Query(max_length=200)] = None,
+    entity_id: Annotated[str | None, Query(max_length=200)] = None,
 ) -> dict[str, Any]:
     service = _service(request)
     try:
@@ -881,8 +945,9 @@ async def widget_analytics_endpoint(
     command: WidgetAnalyticsRequest, request: Request
 ) -> dict[str, Any]:
     service = _service(request)
+    # An analytics event never reads or changes session state, so it must not pay for a
+    # session-store round trip (it is the most frequent request the widget makes).
     session_id = command.session_id or str(uuid4())
-    state_value = await service.session_store.get_or_create(session_id)
     key_block = {
         "session_id": session_id,
         "correlation_id": command.correlation_id
@@ -1297,14 +1362,23 @@ async def metrics_endpoint(request: Request) -> dict[str, Any]:
     return {"funnel_analytics": analytics}
 
 
+def _require_admin(request: Request, authorization: str | None) -> None:
+    """Authorise an admin call. Fails closed: no configured key means no admin access."""
+
+    expected = _service(request).settings.admin_api_key
+    if not expected:
+        raise HTTPException(status_code=503, detail="Admin API is not configured")
+    supplied = authorization or ""
+    if not hmac.compare_digest(supplied.encode(), f"Bearer {expected}".encode()):
+        raise HTTPException(status_code=401, detail="Invalid admin token")
+
+
 @app.post("/admin/metrics/reset")
 async def reset_metrics_endpoint(
     request: Request, authorization: str | None = Header(default=None)
 ) -> dict[str, Any]:
+    _require_admin(request, authorization)
     service = _service(request)
-    expected = service.settings.admin_api_key
-    if expected and authorization != f"Bearer {expected}":
-        raise HTTPException(status_code=401, detail="Invalid admin token")
     await service.analytics.reset()
     return await metrics_endpoint(request)
 
@@ -1313,10 +1387,8 @@ async def reset_metrics_endpoint(
 async def reindex_endpoint(
     request: Request, authorization: str | None = Header(default=None)
 ) -> ReindexResponse:
+    _require_admin(request, authorization)
     service = _service(request)
-    expected = service.settings.admin_api_key
-    if expected and authorization != f"Bearer {expected}":
-        raise HTTPException(status_code=401, detail="Invalid admin token")
     try:
         count = await service.reindex()
     except RuntimeError as exc:
