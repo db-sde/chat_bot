@@ -6,8 +6,7 @@ import asyncio
 import json
 import logging
 import re
-from collections.abc import Iterable, Mapping
-from collections.abc import Callable
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -285,18 +284,17 @@ class CatalogStore:
             source = str(SAMPLE_CATALOG_PATH)
 
         records = _records_from_payload(payload)
-        if not records:
-            if source != str(SAMPLE_CATALOG_PATH):
-                logger.error(
-                    "Catalog source %s contained no entities; falling back to sample",
-                    source,
-                )
-                payload = await self._read_path(SAMPLE_CATALOG_PATH)
-                records = _records_from_payload(payload)
-                source = str(SAMPLE_CATALOG_PATH)
-            if not records:
-                raise ValueError("Bundled sample catalog contains no entities")
-        self.replace(records)
+        if not records and source != str(SAMPLE_CATALOG_PATH):
+            logger.error(
+                "Catalog source %s contained no entities; falling back to sample",
+                source,
+            )
+            payload = await self._read_path(SAMPLE_CATALOG_PATH)
+            records = _records_from_payload(payload)
+            source = str(SAMPLE_CATALOG_PATH)
+        # The bundled catalog ships with no records: an empty catalog is a valid starting
+        # state that WordPress sync fills. Records that exist but are all invalid still fail.
+        self.replace(records, allow_empty=not records)
         self.source = source
 
         # Startup summary so it is immediately obvious which catalog loaded.

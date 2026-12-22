@@ -1,0 +1,4255 @@
+{
+ "entities": [
+  {
+   "id": "uni-alpha",
+   "slug": "alpha-online",
+   "category": "university",
+   "aliases": [
+    "alpha",
+    "alpha global access"
+   ],
+   "university_name": "Alpha University Online",
+   "university_full_name": "Alpha University Online",
+   "hero_description": "A UGC-entitled online learning platform offering career-focused degree programs at Alpha University Online.",
+   "established_year": 1981,
+   "naac_grade": "A+",
+   "nirf_rank": 61,
+   "ugc_approved": "UGC Entitled",
+   "mode_of_learning": "Online",
+   "starting_fee": "INR 66,000 (program starting fee)",
+   "placement_support": true,
+   "industry_projects": true,
+   "program_ids": [
+    "course-alpha-mca",
+    "course-alpha-mcom",
+    "course-alpha-bca",
+    "course-alpha-msc-ai-and-ml"
+   ],
+   "reviews": [],
+   "accreditations": [
+    {
+     "type": "UGC",
+     "value": "Entitled"
+    },
+    {
+     "type": "AICTE",
+     "value": "Approved"
+    },
+    {
+     "type": "NAAC",
+     "value": "Accredited"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is there an entrance exam for admission?",
+     "answer": "Most programs offer direct admission based on eligibility; some specializations may require a screening interview."
+    },
+    {
+     "question": "What is the mode of examination?",
+     "answer": "Examinations are conducted online through a remote-proctored system."
+    },
+    {
+     "question": "What are the eligibility criteria?",
+     "answer": "Eligibility varies by program and generally requires a recognized degree with minimum aggregate marks."
+    },
+    {
+     "question": "Is this degree valid for government jobs?",
+     "answer": "Yes, degrees from UGC-entitled institutions are valid for employment and higher studies, including government roles."
+    },
+    {
+     "question": "Can I pay the fee in installments?",
+     "answer": "Yes, semester-wise and easy EMI payment options are available."
+    },
+    {
+     "question": "Is this program UGC-entitled?",
+     "answer": "Yes, eligible online and distance programs referenced here are UGC entitled or recognized."
+    }
+   ],
+   "lead_tags": [
+    "alpha",
+    "university"
+   ],
+   "_edge_case_notes": [
+    "no_reviews"
+   ],
+   "starting_fee_numeric": 66000,
+   "average_rating": null,
+   "review_count": 0,
+   "discovery_tags": [
+    "technology",
+    "commerce",
+    "analytics"
+   ],
+   "search_keywords": [
+    "alpha global access",
+    "alpha",
+    "alpha online",
+    "alpha",
+    "alpha university"
+   ],
+   "comparison_attributes": {
+    "naac_grade": "A+",
+    "nirf_rank": 61,
+    "placement_support": true,
+    "industry_projects": true
+   },
+   "normalized_search_keywords": [
+    "access",
+    "global",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha global access",
+    "alpha online",
+    "alpha university",
+    "alphaglobalaccess",
+    "alphaonline",
+    "alphauniversity"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "starting",
+    "billing_cycle": "semester"
+   }
+  },
+  {
+   "id": "uni-beta",
+   "slug": "beta-online",
+   "category": "university",
+   "aliases": [
+    "beta",
+    "Beta University online"
+   ],
+   "university_name": "Beta University Online",
+   "university_full_name": "Beta University Online",
+   "hero_description": "A UGC-entitled online learning platform offering career-focused degree programs at Beta University Online.",
+   "established_year": 1964,
+   "naac_grade": "A++",
+   "nirf_rank": 44,
+   "ugc_approved": "UGC Entitled",
+   "mode_of_learning": "Online",
+   "starting_fee": "INR 28,000 (program starting fee)",
+   "placement_support": true,
+   "industry_projects": true,
+   "program_ids": [
+    "course-beta-bca",
+    "course-beta-mca",
+    "course-beta-bba",
+    "course-beta-mcom"
+   ],
+   "reviews": [
+    {
+     "review_id": "rev-9785",
+     "reviewer_name": "Test Reviewer 1",
+     "rating": 5.0,
+     "theme": "flexibility",
+     "review_text": "The flexible schedule made it easy to continue working while studying for the degree."
+    },
+    {
+     "review_id": "rev-7201",
+     "reviewer_name": "Test Reviewer 2",
+     "rating": 4.4,
+     "theme": "career growth",
+     "review_text": "Completing this program helped me get a promotion and take on more responsibility at work."
+    },
+    {
+     "review_id": "rev-6925",
+     "reviewer_name": "Test Reviewer 3",
+     "rating": 4.6,
+     "theme": "faculty",
+     "review_text": "The faculty members are industry-experienced and explain concepts clearly during live sessions."
+    },
+    {
+     "review_id": "rev-1750",
+     "reviewer_name": "Test Reviewer 4",
+     "rating": 4.7,
+     "theme": "placement",
+     "review_text": "Placement support was helpful, and the career services team shared relevant job openings."
+    }
+   ],
+   "accreditations": [
+    {
+     "type": "NAAC",
+     "value": "Accredited"
+    },
+    {
+     "type": "UGC",
+     "value": "Entitled"
+    },
+    {
+     "type": "AIU",
+     "value": "Recognized"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Do I get placement assistance?",
+     "answer": "Yes, dedicated placement support and career services are provided to enrolled learners."
+    },
+    {
+     "question": "What is the duration of the program?",
+     "answer": "The program duration varies by course, typically ranging from 1 to 3 years."
+    },
+    {
+     "question": "Is there an entrance exam for admission?",
+     "answer": "Most programs offer direct admission based on eligibility; some specializations may require a screening interview."
+    },
+    {
+     "question": "Is the degree recognized abroad?",
+     "answer": "Degrees are recognized in India; recognition abroad depends on the destination country's equivalence policies."
+    },
+    {
+     "question": "Is scholarship available?",
+     "answer": "Yes, merit-based and category-based scholarships are available for eligible learners."
+    },
+    {
+     "question": "What is the mode of examination?",
+     "answer": "Examinations are conducted online through a remote-proctored system."
+    },
+    {
+     "question": "What are the eligibility criteria?",
+     "answer": "Eligibility varies by program and generally requires a recognized degree with minimum aggregate marks."
+    }
+   ],
+   "lead_tags": [
+    "beta",
+    "university"
+   ],
+   "_edge_case_notes": [],
+   "starting_fee_numeric": 28000,
+   "average_rating": 4.67,
+   "review_count": 4,
+   "discovery_tags": [
+    "technology",
+    "management",
+    "commerce"
+   ],
+   "search_keywords": [
+    "Beta University online",
+    "beta",
+    "beta online",
+    "Beta University",
+    "beta distance"
+   ],
+   "comparison_attributes": {
+    "naac_grade": "A++",
+    "nirf_rank": 44,
+    "placement_support": true,
+    "industry_projects": true
+   },
+   "normalized_search_keywords": [
+    "beta",
+    "Beta University",
+    "Beta University online",
+    "betaprofessional",
+    "betaprofessionaluniversity",
+    "betaprofessionaluniversityonline",
+    "beta",
+    "beta distance",
+    "beta online",
+    "lpudistance",
+    "lpuonline",
+    "professional"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "starting",
+    "billing_cycle": "semester"
+   }
+  },
+  {
+   "id": "course-alpha-mca",
+   "slug": "alpha-mca",
+   "category": "technology",
+   "aliases": [
+    "mca"
+   ],
+   "program_name": "MCA",
+   "university_name": "Alpha University Online",
+   "linked_university": "uni-alpha",
+   "specialization_ids": [
+    "spec-alpha-mca-cloud-computing"
+   ],
+   "hero_description": "A 2 years distance MCA with practical, industry-aligned learning at Alpha University Online.",
+   "duration": "2 Years",
+   "mode": "Distance",
+   "naac_grade": "A+",
+   "ugc_status": "UGC Entitled",
+   "total_fee": "INR 158,000",
+   "fee_numeric": 158000,
+   "starting_fee": "INR 79,000.0 per semester",
+   "eligibility_summary": "Bachelor's degree in any discipline",
+   "eligibility_requirements": [
+    "Bachelor's degree in any discipline",
+    "Minimum 50% aggregate marks"
+   ],
+   "eligibility_category": "graduate",
+   "emi_amount": "From INR 6,600 per month",
+   "emi_numeric": 6600.0,
+   "fee_plans": [
+    {
+     "plan_name": "Pay in full",
+     "plan_amount": "INR 158,000",
+     "plan_total": "INR 158,000",
+     "plan_note": "One-time payment"
+    },
+    {
+     "plan_name": "Semester-wise",
+     "plan_amount": "INR 79,000",
+     "plan_total": "INR 158,000",
+     "plan_note": "Available payment option"
+    },
+    {
+     "plan_name": "Monthly EMI",
+     "plan_amount": "From INR 6,600 per month",
+     "plan_note": "Easy EMI option"
+    }
+   ],
+   "salary_outcomes": [
+    {
+     "job_title": "Cloud Engineer",
+     "salary_numeric": 800000,
+     "salary_display": "INR 8.0 LPA"
+    },
+    {
+     "job_title": "ML Engineer",
+     "salary_numeric": 1200000,
+     "salary_display": "INR 12.0 LPA"
+    },
+    {
+     "job_title": "Data Analyst",
+     "salary_numeric": 1400000,
+     "salary_display": "INR 14.0 LPA"
+    },
+    {
+     "job_title": "Data Scientist",
+     "salary_numeric": 1400000,
+     "salary_display": "INR 14.0 LPA"
+    },
+    {
+     "job_title": "Business Analyst",
+     "salary_numeric": 1300000,
+     "salary_display": "INR 13.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "technology",
+    "mca"
+   ],
+   "scholarship_available": true,
+   "scholarship_types": [
+    "Merit",
+    "Women",
+    "Defence"
+   ],
+   "career_tracks": [
+    "Analytics"
+   ],
+   "finder_tags": [
+    "analytics",
+    "mca"
+   ],
+   "budget_bucket": "1.5L-2L",
+   "difficulty_level": "rigorous",
+   "job_profiles": [
+    {
+     "job_title": "Cloud Engineer",
+     "avg_salary": "INR 8.0 LPA",
+     "salary_numeric": 800000
+    },
+    {
+     "job_title": "ML Engineer",
+     "avg_salary": "INR 12.0 LPA",
+     "salary_numeric": 1200000
+    },
+    {
+     "job_title": "Data Analyst",
+     "avg_salary": "INR 14.0 LPA",
+     "salary_numeric": 1400000
+    },
+    {
+     "job_title": "Data Scientist",
+     "avg_salary": "INR 14.0 LPA",
+     "salary_numeric": 1400000
+    },
+    {
+     "job_title": "Business Analyst",
+     "avg_salary": "INR 13.0 LPA",
+     "salary_numeric": 1300000
+    }
+   ],
+   "reviews": [
+    {
+     "review_id": "rev-4185",
+     "reviewer_name": "Test Reviewer 1",
+     "rating": 4.3,
+     "theme": "lms",
+     "review_text": "The LMS platform is simple to navigate and recorded lectures are available for revision."
+    },
+    {
+     "review_id": "rev-4997",
+     "reviewer_name": "Test Reviewer 2",
+     "rating": 4.5,
+     "theme": "career growth",
+     "review_text": "Completing this program helped me get a promotion and take on more responsibility at work."
+    },
+    {
+     "review_id": "rev-1090",
+     "reviewer_name": "Test Reviewer 3",
+     "rating": 4.7,
+     "theme": "flexibility",
+     "review_text": "The flexible schedule made it easy to continue working while studying for the degree."
+    }
+   ],
+   "accreditations": [
+    {
+     "type": "NAAC",
+     "value": "Accredited"
+    },
+    {
+     "type": "NIRF",
+     "value": "Ranked"
+    }
+   ],
+   "admission_steps": [
+    "Fill the online application form",
+    "Upload required academic documents",
+    "Pay the registration fee",
+    "Receive counselor verification call",
+    "Complete fee payment for the first semester",
+    "Get enrollment confirmation and LMS access"
+   ],
+   "validity": "UGC-entitled degree valid for employment, higher education, and government jobs where applicable.",
+   "highlights": [
+    {
+     "highlight_title": "Digital library access",
+     "highlight_description": "Round-the-clock access to e-learning resources and journals."
+    },
+    {
+     "highlight_title": "Industry-aligned curriculum",
+     "highlight_description": "Curriculum updated regularly in consultation with industry experts."
+    },
+    {
+     "highlight_title": "Live interactive sessions",
+     "highlight_description": "Weekly live sessions conducted by experienced faculty members."
+    },
+    {
+     "highlight_title": "Flexible learning",
+     "highlight_description": "Study at your own pace with recorded lecture access."
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is there an entrance exam for admission?",
+     "answer": "Most programs offer direct admission based on eligibility; some specializations may require a screening interview."
+    },
+    {
+     "question": "Do I get placement assistance?",
+     "answer": "Yes, dedicated placement support and career services are provided to enrolled learners."
+    },
+    {
+     "question": "What is the duration of the program?",
+     "answer": "The program duration varies by course, typically ranging from 1 to 3 years."
+    },
+    {
+     "question": "Is scholarship available?",
+     "answer": "Yes, merit-based and category-based scholarships are available for eligible learners."
+    },
+    {
+     "question": "Can I pay the fee in installments?",
+     "answer": "Yes, semester-wise and easy EMI payment options are available."
+    },
+    {
+     "question": "Is this degree valid for government jobs?",
+     "answer": "Yes, degrees from UGC-entitled institutions are valid for employment and higher studies, including government roles."
+    },
+    {
+     "question": "What are the eligibility criteria?",
+     "answer": "Eligibility varies by program and generally requires a recognized degree with minimum aggregate marks."
+    },
+    {
+     "question": "Is the degree recognized abroad?",
+     "answer": "Degrees are recognized in India; recognition abroad depends on the destination country's equivalence policies."
+    }
+   ],
+   "lead_tags": [
+    "mca",
+    "analytics"
+   ],
+   "_edge_case_notes": [],
+   "starting_fee_numeric": 79000,
+   "total_fee_numeric": 158000,
+   "average_rating": 4.5,
+   "review_count": 3,
+   "discipline": "technology",
+   "search_keywords": [
+    "mca",
+    "alpha global access mca",
+    "alpha",
+    "alpha online",
+    "alpha university"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Analytics"
+    ],
+    "budget_bucket": "1.5L-2L",
+    "difficulty_level": "rigorous",
+    "roi_tags": [
+     "technology",
+     "mca"
+    ]
+   },
+   "normalized_search_keywords": [
+    "access",
+    "global",
+    "mca",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha global access",
+    "alpha global access mca",
+    "alpha online",
+    "alpha university",
+    "alphaglobalaccess",
+    "alphaglobalaccessmca",
+    "alphaonline",
+    "alphauniversity"
+   ],
+   "recommendation_attributes": {
+    "working_professional": true,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": false,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Cloud Engineer",
+    "ML Engineer",
+    "Data Analyst",
+    "Data Scientist",
+    "Business Analyst"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "starting",
+    "billing_cycle": "semester"
+   }
+  },
+  {
+   "id": "course-alpha-mcom",
+   "slug": "alpha-mcom",
+   "category": "commerce",
+   "aliases": [
+    "mcom"
+   ],
+   "program_name": "MCom",
+   "university_name": "Alpha University Online",
+   "linked_university": "uni-alpha",
+   "specialization_ids": [
+    "spec-alpha-mcom-financial-management"
+   ],
+   "hero_description": "A 2 years online MCom with practical, industry-aligned learning at Alpha University Online.",
+   "duration": "2 Years",
+   "mode": "Online",
+   "naac_grade": "A+",
+   "ugc_status": "UGC Entitled",
+   "total_fee": "INR 235,000",
+   "fee_numeric": 235000,
+   "starting_fee": "INR 118,000.0 per semester",
+   "eligibility_summary": "Bachelor's degree in any discipline",
+   "eligibility_requirements": [
+    "Bachelor's degree in any discipline",
+    "Minimum 50% aggregate marks"
+   ],
+   "eligibility_category": "graduate",
+   "emi_amount": "From INR 9,800 per month",
+   "emi_numeric": 9800.0,
+   "salary_outcomes": [
+    {
+     "job_title": "Tax Consultant",
+     "salary_numeric": 1200000,
+     "salary_display": "INR 12.0 LPA"
+    },
+    {
+     "job_title": "Accounts Manager",
+     "salary_numeric": 1100000,
+     "salary_display": "INR 11.0 LPA"
+    },
+    {
+     "job_title": "Financial Analyst",
+     "salary_numeric": 1400000,
+     "salary_display": "INR 14.0 LPA"
+    },
+    {
+     "job_title": "Investment Analyst",
+     "salary_numeric": 700000,
+     "salary_display": "INR 7.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "commerce",
+    "mcom"
+   ],
+   "scholarship_available": true,
+   "scholarship_types": [
+    "Early Bird",
+    "Merit",
+    "Defence"
+   ],
+   "career_tracks": [
+    "Finance"
+   ],
+   "finder_tags": [
+    "finance",
+    "mcom"
+   ],
+   "budget_bucket": "2L-3L",
+   "difficulty_level": "moderate",
+   "job_profiles": [
+    {
+     "job_title": "Tax Consultant",
+     "avg_salary": "INR 12.0 LPA",
+     "salary_numeric": 1200000
+    },
+    {
+     "job_title": "Accounts Manager",
+     "avg_salary": "INR 11.0 LPA",
+     "salary_numeric": 1100000
+    },
+    {
+     "job_title": "Financial Analyst",
+     "avg_salary": "INR 14.0 LPA",
+     "salary_numeric": 1400000
+    },
+    {
+     "job_title": "Investment Analyst",
+     "avg_salary": "INR 7.0 LPA",
+     "salary_numeric": 700000
+    }
+   ],
+   "reviews": [
+    {
+     "review_id": "rev-6421",
+     "reviewer_name": "Test Reviewer 1",
+     "rating": 4.2,
+     "theme": "placement",
+     "review_text": "Placement support was helpful, and the career services team shared relevant job openings."
+    },
+    {
+     "review_id": "rev-4388",
+     "reviewer_name": "Test Reviewer 2",
+     "rating": 4.1,
+     "theme": "career growth",
+     "review_text": "Completing this program helped me get a promotion and take on more responsibility at work."
+    },
+    {
+     "review_id": "rev-1320",
+     "reviewer_name": "Test Reviewer 3",
+     "rating": 4.3,
+     "theme": "faculty",
+     "review_text": "The faculty members are industry-experienced and explain concepts clearly during live sessions."
+    },
+    {
+     "review_id": "rev-6763",
+     "reviewer_name": "Test Reviewer 4",
+     "rating": 4.7,
+     "theme": "lms",
+     "review_text": "The LMS platform is simple to navigate and recorded lectures are available for revision."
+    },
+    {
+     "review_id": "rev-7865",
+     "reviewer_name": "Test Reviewer 5",
+     "rating": 4.3,
+     "theme": "flexibility",
+     "review_text": "The flexible schedule made it easy to continue working while studying for the degree."
+    }
+   ],
+   "accreditations": [
+    {
+     "type": "AIU",
+     "value": "Recognized"
+    },
+    {
+     "type": "ISO 9001:2015",
+     "value": "Certified"
+    },
+    {
+     "type": "UGC",
+     "value": "Entitled"
+    }
+   ],
+   "admission_steps": [
+    "Fill the online application form",
+    "Upload required academic documents",
+    "Pay the registration fee",
+    "Receive counselor verification call",
+    "Complete fee payment for the first semester",
+    "Get enrollment confirmation and LMS access"
+   ],
+   "validity": "UGC-entitled degree valid for employment, higher education, and government jobs where applicable.",
+   "highlights": [
+    {
+     "highlight_title": "Dedicated career services",
+     "highlight_description": "One-on-one career counseling and resume-building support."
+    },
+    {
+     "highlight_title": "Peer networking",
+     "highlight_description": "Access to alumni network and peer learning groups."
+    },
+    {
+     "highlight_title": "Live interactive sessions",
+     "highlight_description": "Weekly live sessions conducted by experienced faculty members."
+    },
+    {
+     "highlight_title": "Industry-aligned curriculum",
+     "highlight_description": "Curriculum updated regularly in consultation with industry experts."
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the degree recognized abroad?",
+     "answer": "Degrees are recognized in India; recognition abroad depends on the destination country's equivalence policies."
+    },
+    {
+     "question": "What are the eligibility criteria?",
+     "answer": "Eligibility varies by program and generally requires a recognized degree with minimum aggregate marks."
+    },
+    {
+     "question": "Is this program UGC-entitled?",
+     "answer": "Yes, eligible online and distance programs referenced here are UGC entitled or recognized."
+    },
+    {
+     "question": "Can I pay the fee in installments?",
+     "answer": "Yes, semester-wise and easy EMI payment options are available."
+    },
+    {
+     "question": "Is this degree valid for government jobs?",
+     "answer": "Yes, degrees from UGC-entitled institutions are valid for employment and higher studies, including government roles."
+    },
+    {
+     "question": "What is the duration of the program?",
+     "answer": "The program duration varies by course, typically ranging from 1 to 3 years."
+    }
+   ],
+   "lead_tags": [
+    "mcom",
+    "finance"
+   ],
+   "_edge_case_notes": [],
+   "starting_fee_numeric": 118000,
+   "total_fee_numeric": 235000,
+   "average_rating": 4.32,
+   "review_count": 5,
+   "discipline": "commerce",
+   "search_keywords": [
+    "mcom",
+    "alpha global access mcom",
+    "alpha",
+    "alpha online",
+    "alpha university"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Finance"
+    ],
+    "budget_bucket": "2L-3L",
+    "difficulty_level": "moderate",
+    "roi_tags": [
+     "commerce",
+     "mcom"
+    ]
+   },
+   "normalized_search_keywords": [
+    "access",
+    "global",
+    "mcom",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha global access",
+    "alpha global access mcom",
+    "alpha online",
+    "alpha university",
+    "alphaglobalaccess",
+    "alphaglobalaccessmcom",
+    "alphaonline",
+    "alphauniversity"
+   ],
+   "recommendation_attributes": {
+    "working_professional": true,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": false,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Tax Consultant",
+    "Accounts Manager",
+    "Financial Analyst",
+    "Investment Analyst"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "starting",
+    "billing_cycle": "semester"
+   }
+  },
+  {
+   "id": "course-alpha-bca",
+   "slug": "alpha-bca",
+   "category": "undergraduate",
+   "aliases": [
+    "bca"
+   ],
+   "program_name": "BCA",
+   "university_name": "Alpha University Online",
+   "linked_university": "uni-alpha",
+   "specialization_ids": [
+    "spec-alpha-bca-cloud-technologies",
+    "spec-alpha-bca-data-science"
+   ],
+   "hero_description": "A 3 years online BCA with practical, industry-aligned learning at Alpha University Online.",
+   "duration": "3 Years",
+   "mode": "Online",
+   "naac_grade": "A+",
+   "ugc_status": "UGC Entitled",
+   "total_fee": "INR 66,000",
+   "fee_numeric": 66000,
+   "starting_fee": "INR 33,000.0 per semester",
+   "eligibility_summary": "10+2 in any stream",
+   "eligibility_requirements": [
+    "10+2 in any stream",
+    "Minimum 45% aggregate marks"
+   ],
+   "eligibility_category": "undergraduate",
+   "emi_amount": "From INR 2,800 per month",
+   "emi_numeric": 2800.0,
+   "fee_plans": [
+    {
+     "plan_name": "Pay in full",
+     "plan_amount": "INR 66,000",
+     "plan_total": "INR 66,000",
+     "plan_note": "One-time payment"
+    },
+    {
+     "plan_name": "Semester-wise",
+     "plan_amount": "INR 33,000",
+     "plan_total": "INR 66,000",
+     "plan_note": "Available payment option"
+    },
+    {
+     "plan_name": "Monthly EMI",
+     "plan_amount": "From INR 2,800 per month",
+     "plan_note": "Easy EMI option"
+    }
+   ],
+   "salary_outcomes": [
+    {
+     "job_title": "Data Analyst",
+     "salary_numeric": 900000,
+     "salary_display": "INR 9.0 LPA"
+    },
+    {
+     "job_title": "ML Engineer",
+     "salary_numeric": 700000,
+     "salary_display": "INR 7.0 LPA"
+    },
+    {
+     "job_title": "Security Analyst",
+     "salary_numeric": 1100000,
+     "salary_display": "INR 11.0 LPA"
+    },
+    {
+     "job_title": "Business Analyst",
+     "salary_numeric": 900000,
+     "salary_display": "INR 9.0 LPA"
+    },
+    {
+     "job_title": "Cloud Engineer",
+     "salary_numeric": 900000,
+     "salary_display": "INR 9.0 LPA"
+    },
+    {
+     "job_title": "Data Scientist",
+     "salary_numeric": 1000000,
+     "salary_display": "INR 10.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "bca",
+    "undergraduate"
+   ],
+   "scholarship_available": true,
+   "scholarship_types": [
+    "Early Bird",
+    "Defence",
+    "Merit"
+   ],
+   "career_tracks": [
+    "Analytics"
+   ],
+   "finder_tags": [
+    "analytics",
+    "bca"
+   ],
+   "budget_bucket": "50K-1L",
+   "difficulty_level": "beginner-friendly",
+   "job_profiles": [
+    {
+     "job_title": "Data Analyst",
+     "avg_salary": "INR 9.0 LPA",
+     "salary_numeric": 900000
+    },
+    {
+     "job_title": "ML Engineer",
+     "avg_salary": "INR 7.0 LPA",
+     "salary_numeric": 700000
+    },
+    {
+     "job_title": "Security Analyst",
+     "avg_salary": "INR 11.0 LPA",
+     "salary_numeric": 1100000
+    },
+    {
+     "job_title": "Business Analyst",
+     "avg_salary": "INR 9.0 LPA",
+     "salary_numeric": 900000
+    },
+    {
+     "job_title": "Cloud Engineer",
+     "avg_salary": "INR 9.0 LPA",
+     "salary_numeric": 900000
+    },
+    {
+     "job_title": "Data Scientist",
+     "avg_salary": "INR 10.0 LPA",
+     "salary_numeric": 1000000
+    }
+   ],
+   "reviews": [
+    {
+     "review_id": "rev-7043",
+     "reviewer_name": "Test Reviewer 1",
+     "rating": 4.4,
+     "theme": "faculty",
+     "review_text": "The faculty members are industry-experienced and explain concepts clearly during live sessions."
+    },
+    {
+     "review_id": "rev-2876",
+     "reviewer_name": "Test Reviewer 2",
+     "rating": 5.0,
+     "theme": "placement",
+     "review_text": "Placement support was helpful, and the career services team shared relevant job openings."
+    },
+    {
+     "review_id": "rev-2771",
+     "reviewer_name": "Test Reviewer 3",
+     "rating": 4.9,
+     "theme": "lms",
+     "review_text": "The LMS platform is simple to navigate and recorded lectures are available for revision."
+    },
+    {
+     "review_id": "rev-7149",
+     "reviewer_name": "Test Reviewer 4",
+     "rating": 4.9,
+     "theme": "flexibility",
+     "review_text": "The flexible schedule made it easy to continue working while studying for the degree."
+    }
+   ],
+   "accreditations": [
+    {
+     "type": "UGC",
+     "value": "Entitled"
+    },
+    {
+     "type": "NIRF",
+     "value": "Ranked"
+    }
+   ],
+   "admission_steps": [
+    "Fill the online application form",
+    "Upload required academic documents",
+    "Pay the registration fee",
+    "Receive counselor verification call",
+    "Complete fee payment for the first semester",
+    "Get enrollment confirmation and LMS access"
+   ],
+   "validity": "UGC-entitled degree valid for employment, higher education, and government jobs where applicable.",
+   "highlights": [
+    {
+     "highlight_title": "Flexible learning",
+     "highlight_description": "Study at your own pace with recorded lecture access."
+    },
+    {
+     "highlight_title": "Live interactive sessions",
+     "highlight_description": "Weekly live sessions conducted by experienced faculty members."
+    },
+    {
+     "highlight_title": "Digital library access",
+     "highlight_description": "Round-the-clock access to e-learning resources and journals."
+    },
+    {
+     "highlight_title": "Dedicated career services",
+     "highlight_description": "One-on-one career counseling and resume-building support."
+    },
+    {
+     "highlight_title": "Industry-aligned curriculum",
+     "highlight_description": "Curriculum updated regularly in consultation with industry experts."
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the degree recognized abroad?",
+     "answer": "Degrees are recognized in India; recognition abroad depends on the destination country's equivalence policies."
+    },
+    {
+     "question": "What is the mode of examination?",
+     "answer": "Examinations are conducted online through a remote-proctored system."
+    },
+    {
+     "question": "Is this program UGC-entitled?",
+     "answer": "Yes, eligible online and distance programs referenced here are UGC entitled or recognized."
+    },
+    {
+     "question": "Is there an entrance exam for admission?",
+     "answer": "Most programs offer direct admission based on eligibility; some specializations may require a screening interview."
+    },
+    {
+     "question": "Is this degree valid for government jobs?",
+     "answer": "Yes, degrees from UGC-entitled institutions are valid for employment and higher studies, including government roles."
+    },
+    {
+     "question": "Can I pay the fee in installments?",
+     "answer": "Yes, semester-wise and easy EMI payment options are available."
+    },
+    {
+     "question": "Is scholarship available?",
+     "answer": "Yes, merit-based and category-based scholarships are available for eligible learners."
+    },
+    {
+     "question": "Do I get placement assistance?",
+     "answer": "Yes, dedicated placement support and career services are provided to enrolled learners."
+    },
+    {
+     "question": "What are the eligibility criteria?",
+     "answer": "Eligibility varies by program and generally requires a recognized degree with minimum aggregate marks."
+    },
+    {
+     "question": "What is the duration of the program?",
+     "answer": "The program duration varies by course, typically ranging from 1 to 3 years."
+    }
+   ],
+   "lead_tags": [
+    "bca",
+    "analytics"
+   ],
+   "_edge_case_notes": [],
+   "starting_fee_numeric": 33000,
+   "total_fee_numeric": 66000,
+   "average_rating": 4.8,
+   "review_count": 4,
+   "discipline": "technology",
+   "search_keywords": [
+    "bca",
+    "alpha global access bca",
+    "alpha",
+    "alpha online",
+    "alpha university"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Analytics"
+    ],
+    "budget_bucket": "50K-1L",
+    "difficulty_level": "beginner-friendly",
+    "roi_tags": [
+     "bca",
+     "undergraduate"
+    ]
+   },
+   "normalized_search_keywords": [
+    "access",
+    "bca",
+    "global",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha global access",
+    "alpha global access bca",
+    "alpha online",
+    "alpha university",
+    "alphaglobalaccess",
+    "alphaglobalaccessbca",
+    "alphaonline",
+    "alphauniversity"
+   ],
+   "recommendation_attributes": {
+    "working_professional": false,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": false,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Data Analyst",
+    "ML Engineer",
+    "Security Analyst",
+    "Business Analyst",
+    "Cloud Engineer",
+    "Data Scientist"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "starting",
+    "billing_cycle": "semester"
+   }
+  },
+  {
+   "id": "course-alpha-msc-ai-and-ml",
+   "slug": "alpha-msc-ai-and-ml",
+   "category": "technology",
+   "aliases": [
+    "msc ai & ml",
+    "msc"
+   ],
+   "program_name": "MSc AI & ML",
+   "university_name": "Alpha University Online",
+   "linked_university": "uni-alpha",
+   "specialization_ids": [
+    "spec-alpha-msc-ai-and-ml-business-analytics",
+    "spec-alpha-msc-ai-and-ml-data-science"
+   ],
+   "hero_description": "A 2 years distance MSc AI & ML with practical, industry-aligned learning at Alpha University Online.",
+   "duration": "2 Years",
+   "mode": "Distance",
+   "naac_grade": "A+",
+   "ugc_status": "UGC Entitled",
+   "total_fee": "INR 72,000",
+   "fee_numeric": 72000,
+   "starting_fee": "INR 36,000.0 per semester",
+   "eligibility_summary": "Bachelor's degree in any discipline",
+   "eligibility_requirements": [
+    "Bachelor's degree in any discipline",
+    "Minimum 50% aggregate marks"
+   ],
+   "eligibility_category": "graduate",
+   "emi_amount": "From INR 3,000 per month",
+   "emi_numeric": 3000.0,
+   "salary_outcomes": [
+    {
+     "job_title": "Data Scientist",
+     "salary_numeric": 1300000,
+     "salary_display": "INR 13.0 LPA"
+    },
+    {
+     "job_title": "ML Engineer",
+     "salary_numeric": 1200000,
+     "salary_display": "INR 12.0 LPA"
+    },
+    {
+     "job_title": "Data Analyst",
+     "salary_numeric": 1100000,
+     "salary_display": "INR 11.0 LPA"
+    },
+    {
+     "job_title": "Cloud Engineer",
+     "salary_numeric": 1100000,
+     "salary_display": "INR 11.0 LPA"
+    },
+    {
+     "job_title": "Business Analyst",
+     "salary_numeric": 1000000,
+     "salary_display": "INR 10.0 LPA"
+    },
+    {
+     "job_title": "Security Analyst",
+     "salary_numeric": 1300000,
+     "salary_display": "INR 13.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "technology",
+    "msc"
+   ],
+   "scholarship_available": true,
+   "scholarship_types": [
+    "Defence",
+    "Women",
+    "Merit"
+   ],
+   "career_tracks": [
+    "Analytics"
+   ],
+   "finder_tags": [
+    "analytics",
+    "msc"
+   ],
+   "budget_bucket": "50K-1L",
+   "difficulty_level": "moderate",
+   "job_profiles": [
+    {
+     "job_title": "Data Scientist",
+     "avg_salary": "INR 13.0 LPA",
+     "salary_numeric": 1300000
+    },
+    {
+     "job_title": "ML Engineer",
+     "avg_salary": "INR 12.0 LPA",
+     "salary_numeric": 1200000
+    },
+    {
+     "job_title": "Data Analyst",
+     "avg_salary": "INR 11.0 LPA",
+     "salary_numeric": 1100000
+    },
+    {
+     "job_title": "Cloud Engineer",
+     "avg_salary": "INR 11.0 LPA",
+     "salary_numeric": 1100000
+    },
+    {
+     "job_title": "Business Analyst",
+     "avg_salary": "INR 10.0 LPA",
+     "salary_numeric": 1000000
+    },
+    {
+     "job_title": "Security Analyst",
+     "avg_salary": "INR 13.0 LPA",
+     "salary_numeric": 1300000
+    }
+   ],
+   "reviews": [
+    {
+     "review_id": "rev-9464",
+     "reviewer_name": "Test Reviewer 1",
+     "rating": 3.7,
+     "theme": "career growth",
+     "review_text": "Completing this program helped me get a promotion and take on more responsibility at work."
+    },
+    {
+     "review_id": "rev-7658",
+     "reviewer_name": "Test Reviewer 2",
+     "rating": 4.4,
+     "theme": "flexibility",
+     "review_text": "The flexible schedule made it easy to continue working while studying for the degree."
+    },
+    {
+     "review_id": "rev-4937",
+     "reviewer_name": "Test Reviewer 3",
+     "rating": 4.5,
+     "theme": "lms",
+     "review_text": "The LMS platform is simple to navigate and recorded lectures are available for revision."
+    },
+    {
+     "review_id": "rev-9041",
+     "reviewer_name": "Test Reviewer 4",
+     "rating": 4.7,
+     "theme": "faculty",
+     "review_text": "The faculty members are industry-experienced and explain concepts clearly during live sessions."
+    }
+   ],
+   "accreditations": [
+    {
+     "type": "AICTE",
+     "value": "Approved"
+    },
+    {
+     "type": "NAAC",
+     "value": "Accredited"
+    }
+   ],
+   "admission_steps": [
+    "Fill the online application form",
+    "Upload required academic documents",
+    "Pay the registration fee",
+    "Receive counselor verification call",
+    "Complete fee payment for the first semester",
+    "Get enrollment confirmation and LMS access"
+   ],
+   "validity": "UGC-entitled degree valid for employment, higher education, and government jobs where applicable.",
+   "highlights": [
+    {
+     "highlight_title": "Flexible learning",
+     "highlight_description": "Study at your own pace with recorded lecture access."
+    },
+    {
+     "highlight_title": "Live interactive sessions",
+     "highlight_description": "Weekly live sessions conducted by experienced faculty members."
+    },
+    {
+     "highlight_title": "Dedicated career services",
+     "highlight_description": "One-on-one career counseling and resume-building support."
+    },
+    {
+     "highlight_title": "Peer networking",
+     "highlight_description": "Access to alumni network and peer learning groups."
+    }
+   ],
+   "faqs": [
+    {
+     "question": "What is the duration of the program?",
+     "answer": "The program duration varies by course, typically ranging from 1 to 3 years."
+    },
+    {
+     "question": "Do I get placement assistance?",
+     "answer": "Yes, dedicated placement support and career services are provided to enrolled learners."
+    },
+    {
+     "question": "Is the degree recognized abroad?",
+     "answer": "Degrees are recognized in India; recognition abroad depends on the destination country's equivalence policies."
+    },
+    {
+     "question": "Can I pay the fee in installments?",
+     "answer": "Yes, semester-wise and easy EMI payment options are available."
+    },
+    {
+     "question": "What are the eligibility criteria?",
+     "answer": "Eligibility varies by program and generally requires a recognized degree with minimum aggregate marks."
+    },
+    {
+     "question": "Is this degree valid for government jobs?",
+     "answer": "Yes, degrees from UGC-entitled institutions are valid for employment and higher studies, including government roles."
+    },
+    {
+     "question": "Is there an entrance exam for admission?",
+     "answer": "Most programs offer direct admission based on eligibility; some specializations may require a screening interview."
+    },
+    {
+     "question": "What is the mode of examination?",
+     "answer": "Examinations are conducted online through a remote-proctored system."
+    },
+    {
+     "question": "Is scholarship available?",
+     "answer": "Yes, merit-based and category-based scholarships are available for eligible learners."
+    }
+   ],
+   "lead_tags": [
+    "msc",
+    "analytics"
+   ],
+   "_edge_case_notes": [],
+   "starting_fee_numeric": 36000,
+   "total_fee_numeric": 72000,
+   "average_rating": 4.33,
+   "review_count": 4,
+   "discipline": "analytics",
+   "search_keywords": [
+    "msc ai & ml",
+    "alpha global access msc ai & ml",
+    "msc",
+    "alpha",
+    "alpha online",
+    "alpha university"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Analytics"
+    ],
+    "budget_bucket": "50K-1L",
+    "difficulty_level": "moderate",
+    "roi_tags": [
+     "technology",
+     "msc"
+    ]
+   },
+   "normalized_search_keywords": [
+    "access",
+    "global",
+    "alpha",
+    "msc",
+    "msc ai  ml",
+    "mscaiml",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha global access",
+    "alpha global access msc ai  ml",
+    "alpha online",
+    "alpha university",
+    "alphaglobalaccess",
+    "alphaglobalaccessmsc",
+    "alphaglobalaccessmscaiml",
+    "alphaonline",
+    "alphauniversity"
+   ],
+   "recommendation_attributes": {
+    "working_professional": true,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": true,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Data Scientist",
+    "ML Engineer",
+    "Data Analyst",
+    "Cloud Engineer",
+    "Business Analyst",
+    "Security Analyst"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "starting",
+    "billing_cycle": "semester"
+   }
+  },
+  {
+   "id": "course-beta-bca",
+   "slug": "beta-bca",
+   "category": "undergraduate",
+   "aliases": [
+    "bca"
+   ],
+   "program_name": "BCA",
+   "university_name": "Beta University Online",
+   "linked_university": "uni-beta",
+   "specialization_ids": [
+    "spec-beta-bca-cloud-technologies"
+   ],
+   "hero_description": "A 3 years distance BCA with practical, industry-aligned learning at Beta University Online.",
+   "duration": "3 Years",
+   "mode": "Distance",
+   "naac_grade": "A++",
+   "ugc_status": "UGC Entitled",
+   "total_fee": "INR 158,000",
+   "fee_numeric": 158000,
+   "starting_fee": "INR 79,000.0 per semester",
+   "eligibility_summary": "10+2 in any stream",
+   "eligibility_requirements": [
+    "10+2 in any stream",
+    "Minimum 45% aggregate marks"
+   ],
+   "eligibility_category": "undergraduate",
+   "emi_amount": "From INR 6,600 per month",
+   "emi_numeric": 6600.0,
+   "salary_outcomes": [
+    {
+     "job_title": "Cloud Engineer",
+     "salary_numeric": 700000,
+     "salary_display": "INR 7.0 LPA"
+    },
+    {
+     "job_title": "ML Engineer",
+     "salary_numeric": 1400000,
+     "salary_display": "INR 14.0 LPA"
+    },
+    {
+     "job_title": "Data Scientist",
+     "salary_numeric": 700000,
+     "salary_display": "INR 7.0 LPA"
+    },
+    {
+     "job_title": "Security Analyst",
+     "salary_numeric": 800000,
+     "salary_display": "INR 8.0 LPA"
+    },
+    {
+     "job_title": "Business Analyst",
+     "salary_numeric": 1400000,
+     "salary_display": "INR 14.0 LPA"
+    },
+    {
+     "job_title": "Data Analyst",
+     "salary_numeric": 500000,
+     "salary_display": "INR 5.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "bca",
+    "undergraduate"
+   ],
+   "scholarship_available": true,
+   "scholarship_types": [
+    "Women",
+    "Alumni"
+   ],
+   "career_tracks": [
+    "Analytics"
+   ],
+   "finder_tags": [
+    "analytics",
+    "bca"
+   ],
+   "budget_bucket": "1.5L-2L",
+   "difficulty_level": "moderate",
+   "job_profiles": [
+    {
+     "job_title": "Cloud Engineer",
+     "avg_salary": "INR 7.0 LPA",
+     "salary_numeric": 700000
+    },
+    {
+     "job_title": "ML Engineer",
+     "avg_salary": "INR 14.0 LPA",
+     "salary_numeric": 1400000
+    },
+    {
+     "job_title": "Data Scientist",
+     "avg_salary": "INR 7.0 LPA",
+     "salary_numeric": 700000
+    },
+    {
+     "job_title": "Security Analyst",
+     "avg_salary": "INR 8.0 LPA",
+     "salary_numeric": 800000
+    },
+    {
+     "job_title": "Business Analyst",
+     "avg_salary": "INR 14.0 LPA",
+     "salary_numeric": 1400000
+    },
+    {
+     "job_title": "Data Analyst",
+     "avg_salary": "INR 5.0 LPA",
+     "salary_numeric": 500000
+    }
+   ],
+   "reviews": [
+    {
+     "review_id": "rev-5632",
+     "reviewer_name": "Test Reviewer 1",
+     "rating": 3.7,
+     "theme": "placement",
+     "review_text": "Placement support was helpful, and the career services team shared relevant job openings."
+    },
+    {
+     "review_id": "rev-4824",
+     "reviewer_name": "Test Reviewer 2",
+     "rating": 4.7,
+     "theme": "flexibility",
+     "review_text": "The flexible schedule made it easy to continue working while studying for the degree."
+    },
+    {
+     "review_id": "rev-4241",
+     "reviewer_name": "Test Reviewer 3",
+     "rating": 3.8,
+     "theme": "lms",
+     "review_text": "The LMS platform is simple to navigate and recorded lectures are available for revision."
+    }
+   ],
+   "accreditations": [
+    {
+     "type": "ISO 9001:2015",
+     "value": "Certified"
+    },
+    {
+     "type": "NAAC",
+     "value": "Accredited"
+    }
+   ],
+   "admission_steps": [
+    "Fill the online application form",
+    "Upload required academic documents",
+    "Pay the registration fee",
+    "Receive counselor verification call",
+    "Complete fee payment for the first semester",
+    "Get enrollment confirmation and LMS access"
+   ],
+   "validity": "UGC-entitled degree valid for employment, higher education, and government jobs where applicable.",
+   "highlights": [
+    {
+     "highlight_title": "Live interactive sessions",
+     "highlight_description": "Weekly live sessions conducted by experienced faculty members."
+    },
+    {
+     "highlight_title": "Digital library access",
+     "highlight_description": "Round-the-clock access to e-learning resources and journals."
+    },
+    {
+     "highlight_title": "Industry-aligned curriculum",
+     "highlight_description": "Curriculum updated regularly in consultation with industry experts."
+    },
+    {
+     "highlight_title": "Peer networking",
+     "highlight_description": "Access to alumni network and peer learning groups."
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is the degree recognized abroad?",
+     "answer": "Degrees are recognized in India; recognition abroad depends on the destination country's equivalence policies."
+    },
+    {
+     "question": "Is this degree valid for government jobs?",
+     "answer": "Yes, degrees from UGC-entitled institutions are valid for employment and higher studies, including government roles."
+    },
+    {
+     "question": "Do I get placement assistance?",
+     "answer": "Yes, dedicated placement support and career services are provided to enrolled learners."
+    },
+    {
+     "question": "Is this program UGC-entitled?",
+     "answer": "Yes, eligible online and distance programs referenced here are UGC entitled or recognized."
+    },
+    {
+     "question": "Can I pay the fee in installments?",
+     "answer": "Yes, semester-wise and easy EMI payment options are available."
+    },
+    {
+     "question": "Is there an entrance exam for admission?",
+     "answer": "Most programs offer direct admission based on eligibility; some specializations may require a screening interview."
+    },
+    {
+     "question": "What is the duration of the program?",
+     "answer": "The program duration varies by course, typically ranging from 1 to 3 years."
+    }
+   ],
+   "lead_tags": [
+    "bca",
+    "analytics"
+   ],
+   "_edge_case_notes": [],
+   "starting_fee_numeric": 79000,
+   "total_fee_numeric": 158000,
+   "average_rating": 4.07,
+   "review_count": 3,
+   "discipline": "technology",
+   "search_keywords": [
+    "bca",
+    "Beta University online bca",
+    "Beta University",
+    "beta online",
+    "beta distance"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Analytics"
+    ],
+    "budget_bucket": "1.5L-2L",
+    "difficulty_level": "moderate",
+    "roi_tags": [
+     "bca",
+     "undergraduate"
+    ]
+   },
+   "normalized_search_keywords": [
+    "bca",
+    "beta",
+    "Beta University",
+    "Beta University online",
+    "Beta University online bca",
+    "betaprofessional",
+    "betaprofessionalbca",
+    "betaprofessionaluniversity",
+    "betaprofessionaluniversityonline",
+    "betaprofessionaluniversityonlinebca",
+    "beta",
+    "beta distance",
+    "beta online",
+    "lpudistance",
+    "lpuonline",
+    "professional"
+   ],
+   "recommendation_attributes": {
+    "working_professional": false,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": false,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Cloud Engineer",
+    "ML Engineer",
+    "Data Scientist",
+    "Security Analyst",
+    "Business Analyst",
+    "Data Analyst"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "starting",
+    "billing_cycle": "semester"
+   }
+  },
+  {
+   "id": "course-beta-mca",
+   "slug": "beta-mca",
+   "category": "technology",
+   "aliases": [
+    "mca"
+   ],
+   "program_name": "MCA",
+   "university_name": "Beta University Online",
+   "linked_university": "uni-beta",
+   "specialization_ids": [
+    "spec-beta-mca-ai-and-machine-learning",
+    "spec-beta-mca-cyber-security",
+    "spec-beta-mca-cloud-computing"
+   ],
+   "hero_description": "A 2 years distance MCA with practical, industry-aligned learning at Beta University Online.",
+   "duration": "2 Years",
+   "mode": "Distance",
+   "naac_grade": "A++",
+   "ugc_status": "UGC Entitled",
+   "total_fee": "INR 157,000",
+   "fee_numeric": 157000,
+   "starting_fee": "INR 78,000.0 per semester",
+   "eligibility_summary": "Bachelor's degree in any discipline",
+   "eligibility_requirements": [
+    "Bachelor's degree in any discipline",
+    "Minimum 50% aggregate marks"
+   ],
+   "eligibility_category": "graduate",
+   "emi_amount": "From INR 6,500 per month",
+   "emi_numeric": 6500.0,
+   "salary_outcomes": [
+    {
+     "job_title": "Cloud Engineer",
+     "salary_numeric": 900000,
+     "salary_display": "INR 9.0 LPA"
+    },
+    {
+     "job_title": "Business Analyst",
+     "salary_numeric": 1300000,
+     "salary_display": "INR 13.0 LPA"
+    },
+    {
+     "job_title": "ML Engineer",
+     "salary_numeric": 800000,
+     "salary_display": "INR 8.0 LPA"
+    },
+    {
+     "job_title": "Data Scientist",
+     "salary_numeric": 400000,
+     "salary_display": "INR 4.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "technology",
+    "mca"
+   ],
+   "scholarship_available": true,
+   "scholarship_types": [
+    "Women",
+    "Sibling"
+   ],
+   "career_tracks": [
+    "Analytics"
+   ],
+   "finder_tags": [
+    "analytics",
+    "mca"
+   ],
+   "budget_bucket": "1.5L-2L",
+   "difficulty_level": "beginner-friendly",
+   "job_profiles": [
+    {
+     "job_title": "Cloud Engineer",
+     "avg_salary": "INR 9.0 LPA",
+     "salary_numeric": 900000
+    },
+    {
+     "job_title": "Business Analyst",
+     "avg_salary": "INR 13.0 LPA",
+     "salary_numeric": 1300000
+    },
+    {
+     "job_title": "ML Engineer",
+     "avg_salary": "INR 8.0 LPA",
+     "salary_numeric": 800000
+    },
+    {
+     "job_title": "Data Scientist",
+     "avg_salary": "INR 4.0 LPA",
+     "salary_numeric": 400000
+    }
+   ],
+   "reviews": [
+    {
+     "review_id": "rev-2899",
+     "reviewer_name": "Test Reviewer 1",
+     "rating": 4.8,
+     "theme": "faculty",
+     "review_text": "The faculty members are industry-experienced and explain concepts clearly during live sessions."
+    },
+    {
+     "review_id": "rev-1018",
+     "reviewer_name": "Test Reviewer 2",
+     "rating": 4.2,
+     "theme": "flexibility",
+     "review_text": "The flexible schedule made it easy to continue working while studying for the degree."
+    },
+    {
+     "review_id": "rev-4073",
+     "reviewer_name": "Test Reviewer 3",
+     "rating": 4.5,
+     "theme": "placement",
+     "review_text": "Placement support was helpful, and the career services team shared relevant job openings."
+    },
+    {
+     "review_id": "rev-9167",
+     "reviewer_name": "Test Reviewer 4",
+     "rating": 4.7,
+     "theme": "lms",
+     "review_text": "The LMS platform is simple to navigate and recorded lectures are available for revision."
+    }
+   ],
+   "accreditations": [
+    {
+     "type": "AICTE",
+     "value": "Approved"
+    },
+    {
+     "type": "NIRF",
+     "value": "Ranked"
+    }
+   ],
+   "admission_steps": [
+    "Fill the online application form",
+    "Upload required academic documents",
+    "Pay the registration fee",
+    "Receive counselor verification call",
+    "Complete fee payment for the first semester",
+    "Get enrollment confirmation and LMS access"
+   ],
+   "validity": "UGC-entitled degree valid for employment, higher education, and government jobs where applicable.",
+   "highlights": [
+    {
+     "highlight_title": "Dedicated career services",
+     "highlight_description": "One-on-one career counseling and resume-building support."
+    },
+    {
+     "highlight_title": "Peer networking",
+     "highlight_description": "Access to alumni network and peer learning groups."
+    },
+    {
+     "highlight_title": "Industry-aligned curriculum",
+     "highlight_description": "Curriculum updated regularly in consultation with industry experts."
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is this program UGC-entitled?",
+     "answer": "Yes, eligible online and distance programs referenced here are UGC entitled or recognized."
+    },
+    {
+     "question": "Can I pay the fee in installments?",
+     "answer": "Yes, semester-wise and easy EMI payment options are available."
+    },
+    {
+     "question": "Is there an entrance exam for admission?",
+     "answer": "Most programs offer direct admission based on eligibility; some specializations may require a screening interview."
+    },
+    {
+     "question": "Do I get placement assistance?",
+     "answer": "Yes, dedicated placement support and career services are provided to enrolled learners."
+    },
+    {
+     "question": "Is this degree valid for government jobs?",
+     "answer": "Yes, degrees from UGC-entitled institutions are valid for employment and higher studies, including government roles."
+    }
+   ],
+   "lead_tags": [
+    "mca",
+    "analytics"
+   ],
+   "_edge_case_notes": [],
+   "starting_fee_numeric": 78000,
+   "total_fee_numeric": 157000,
+   "average_rating": 4.55,
+   "review_count": 4,
+   "discipline": "technology",
+   "search_keywords": [
+    "mca",
+    "Beta University online mca",
+    "Beta University",
+    "beta online",
+    "beta distance"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Analytics"
+    ],
+    "budget_bucket": "1.5L-2L",
+    "difficulty_level": "beginner-friendly",
+    "roi_tags": [
+     "technology",
+     "mca"
+    ]
+   },
+   "normalized_search_keywords": [
+    "beta",
+    "Beta University",
+    "Beta University online",
+    "Beta University online mca",
+    "betaprofessional",
+    "betaprofessionalmca",
+    "betaprofessionaluniversity",
+    "betaprofessionaluniversityonline",
+    "betaprofessionaluniversityonlinemca",
+    "beta",
+    "beta distance",
+    "beta online",
+    "lpudistance",
+    "lpuonline",
+    "mca",
+    "professional"
+   ],
+   "recommendation_attributes": {
+    "working_professional": true,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": false,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Cloud Engineer",
+    "Business Analyst",
+    "ML Engineer",
+    "Data Scientist"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "starting",
+    "billing_cycle": "semester"
+   }
+  },
+  {
+   "id": "course-beta-bba",
+   "slug": "beta-bba",
+   "category": "undergraduate",
+   "aliases": [
+    "bba"
+   ],
+   "program_name": "BBA",
+   "university_name": "Beta University Online",
+   "linked_university": "uni-beta",
+   "specialization_ids": [
+    "spec-beta-bba-finance"
+   ],
+   "hero_description": "A 3 years online BBA with practical, industry-aligned learning at Beta University Online.",
+   "duration": "3 Years",
+   "mode": "Online",
+   "naac_grade": "A++",
+   "ugc_status": "UGC Entitled",
+   "total_fee": "INR 186,000",
+   "fee_numeric": 186000,
+   "starting_fee": "INR 93,000.0 per semester",
+   "eligibility_summary": "10+2 in any stream",
+   "eligibility_requirements": [
+    "10+2 in any stream",
+    "Minimum 45% aggregate marks"
+   ],
+   "eligibility_category": "undergraduate",
+   "emi_amount": "From INR 7,800 per month",
+   "emi_numeric": 7800.0,
+   "salary_outcomes": [
+    {
+     "job_title": "Brand Executive",
+     "salary_numeric": 1100000,
+     "salary_display": "INR 11.0 LPA"
+    },
+    {
+     "job_title": "Product Marketing Manager",
+     "salary_numeric": 800000,
+     "salary_display": "INR 8.0 LPA"
+    },
+    {
+     "job_title": "Tax Consultant",
+     "salary_numeric": 1200000,
+     "salary_display": "INR 12.0 LPA"
+    },
+    {
+     "job_title": "Financial Analyst",
+     "salary_numeric": 800000,
+     "salary_display": "INR 8.0 LPA"
+    },
+    {
+     "job_title": "Marketing Manager",
+     "salary_numeric": 1000000,
+     "salary_display": "INR 10.0 LPA"
+    },
+    {
+     "job_title": "Business Development Manager",
+     "salary_numeric": 1100000,
+     "salary_display": "INR 11.0 LPA"
+    },
+    {
+     "job_title": "Accounts Manager",
+     "salary_numeric": 1100000,
+     "salary_display": "INR 11.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "bba",
+    "undergraduate"
+   ],
+   "scholarship_available": true,
+   "scholarship_types": [
+    "Early Bird",
+    "Sibling"
+   ],
+   "career_tracks": [
+    "Marketing",
+    "Entrepreneurship",
+    "Finance"
+   ],
+   "finder_tags": [
+    "marketing",
+    "entrepreneurship",
+    "finance",
+    "bba"
+   ],
+   "budget_bucket": "1.5L-2L",
+   "difficulty_level": "moderate",
+   "job_profiles": [
+    {
+     "job_title": "Brand Executive",
+     "avg_salary": "INR 11.0 LPA",
+     "salary_numeric": 1100000
+    },
+    {
+     "job_title": "Product Marketing Manager",
+     "avg_salary": "INR 8.0 LPA",
+     "salary_numeric": 800000
+    },
+    {
+     "job_title": "Tax Consultant",
+     "avg_salary": "INR 12.0 LPA",
+     "salary_numeric": 1200000
+    },
+    {
+     "job_title": "Financial Analyst",
+     "avg_salary": "INR 8.0 LPA",
+     "salary_numeric": 800000
+    },
+    {
+     "job_title": "Marketing Manager",
+     "avg_salary": "INR 10.0 LPA",
+     "salary_numeric": 1000000
+    },
+    {
+     "job_title": "Business Development Manager",
+     "avg_salary": "INR 11.0 LPA",
+     "salary_numeric": 1100000
+    },
+    {
+     "job_title": "Accounts Manager",
+     "avg_salary": "INR 11.0 LPA",
+     "salary_numeric": 1100000
+    }
+   ],
+   "reviews": [
+    {
+     "review_id": "rev-3434",
+     "reviewer_name": "Test Reviewer 1",
+     "rating": 4.4,
+     "theme": "flexibility",
+     "review_text": "The flexible schedule made it easy to continue working while studying for the degree."
+    },
+    {
+     "review_id": "rev-6654",
+     "reviewer_name": "Test Reviewer 2",
+     "rating": 4.4,
+     "theme": "faculty",
+     "review_text": "The faculty members are industry-experienced and explain concepts clearly during live sessions."
+    },
+    {
+     "review_id": "rev-9903",
+     "reviewer_name": "Test Reviewer 3",
+     "rating": 4.2,
+     "theme": "placement",
+     "review_text": "Placement support was helpful, and the career services team shared relevant job openings."
+    },
+    {
+     "review_id": "rev-6272",
+     "reviewer_name": "Test Reviewer 4",
+     "rating": 5.0,
+     "theme": "career growth",
+     "review_text": "Completing this program helped me get a promotion and take on more responsibility at work."
+    },
+    {
+     "review_id": "rev-4912",
+     "reviewer_name": "Test Reviewer 5",
+     "rating": 3.9,
+     "theme": "lms",
+     "review_text": "The LMS platform is simple to navigate and recorded lectures are available for revision."
+    }
+   ],
+   "accreditations": [
+    {
+     "type": "UGC",
+     "value": "Entitled"
+    },
+    {
+     "type": "AICTE",
+     "value": "Approved"
+    },
+    {
+     "type": "AIU",
+     "value": "Recognized"
+    }
+   ],
+   "admission_steps": [
+    "Fill the online application form",
+    "Upload required academic documents",
+    "Pay the registration fee",
+    "Receive counselor verification call",
+    "Complete fee payment for the first semester",
+    "Get enrollment confirmation and LMS access"
+   ],
+   "validity": "UGC-entitled degree valid for employment, higher education, and government jobs where applicable.",
+   "highlights": [
+    {
+     "highlight_title": "Peer networking",
+     "highlight_description": "Access to alumni network and peer learning groups."
+    },
+    {
+     "highlight_title": "Flexible learning",
+     "highlight_description": "Study at your own pace with recorded lecture access."
+    },
+    {
+     "highlight_title": "Live interactive sessions",
+     "highlight_description": "Weekly live sessions conducted by experienced faculty members."
+    },
+    {
+     "highlight_title": "Industry-aligned curriculum",
+     "highlight_description": "Curriculum updated regularly in consultation with industry experts."
+    },
+    {
+     "highlight_title": "Digital library access",
+     "highlight_description": "Round-the-clock access to e-learning resources and journals."
+    }
+   ],
+   "faqs": [
+    {
+     "question": "What are the eligibility criteria?",
+     "answer": "Eligibility varies by program and generally requires a recognized degree with minimum aggregate marks."
+    },
+    {
+     "question": "What is the duration of the program?",
+     "answer": "The program duration varies by course, typically ranging from 1 to 3 years."
+    },
+    {
+     "question": "What is the mode of examination?",
+     "answer": "Examinations are conducted online through a remote-proctored system."
+    },
+    {
+     "question": "Is scholarship available?",
+     "answer": "Yes, merit-based and category-based scholarships are available for eligible learners."
+    },
+    {
+     "question": "Can I pay the fee in installments?",
+     "answer": "Yes, semester-wise and easy EMI payment options are available."
+    },
+    {
+     "question": "Is this program UGC-entitled?",
+     "answer": "Yes, eligible online and distance programs referenced here are UGC entitled or recognized."
+    }
+   ],
+   "lead_tags": [
+    "bba",
+    "marketing",
+    "entrepreneurship",
+    "finance"
+   ],
+   "_edge_case_notes": [],
+   "starting_fee_numeric": 93000,
+   "total_fee_numeric": 186000,
+   "average_rating": 4.38,
+   "review_count": 5,
+   "discipline": "management",
+   "search_keywords": [
+    "bba",
+    "Beta University online bba",
+    "Beta University",
+    "beta online",
+    "beta distance"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Marketing",
+     "Entrepreneurship",
+     "Finance"
+    ],
+    "budget_bucket": "1.5L-2L",
+    "difficulty_level": "moderate",
+    "roi_tags": [
+     "bba",
+     "undergraduate"
+    ]
+   },
+   "normalized_search_keywords": [
+    "bba",
+    "beta",
+    "Beta University",
+    "Beta University online",
+    "Beta University online bba",
+    "betaprofessional",
+    "betaprofessionalbba",
+    "betaprofessionaluniversity",
+    "betaprofessionaluniversityonline",
+    "betaprofessionaluniversityonlinebba",
+    "beta",
+    "beta distance",
+    "beta online",
+    "lpudistance",
+    "lpuonline",
+    "professional"
+   ],
+   "recommendation_attributes": {
+    "working_professional": false,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": false,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Brand Executive",
+    "Product Marketing Manager",
+    "Tax Consultant",
+    "Financial Analyst",
+    "Marketing Manager",
+    "Business Development Manager",
+    "Accounts Manager"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "starting",
+    "billing_cycle": "semester"
+   }
+  },
+  {
+   "id": "course-beta-mcom",
+   "slug": "beta-mcom",
+   "category": "commerce",
+   "aliases": [
+    "mcom"
+   ],
+   "program_name": "MCom",
+   "university_name": "Beta University Online",
+   "linked_university": "uni-beta",
+   "specialization_ids": [
+    "spec-beta-mcom-financial-management",
+    "spec-beta-mcom-taxation"
+   ],
+   "hero_description": "A 3 years distance MCom with practical, industry-aligned learning at Beta University Online.",
+   "duration": "3 Years",
+   "mode": "Distance",
+   "naac_grade": "A++",
+   "ugc_status": "UGC Entitled",
+   "total_fee": "INR 28,000",
+   "fee_numeric": 28000,
+   "starting_fee": "INR 14,000.0 per semester",
+   "eligibility_summary": "Bachelor's degree in any discipline",
+   "eligibility_requirements": [
+    "Bachelor's degree in any discipline",
+    "Minimum 50% aggregate marks"
+   ],
+   "eligibility_category": "graduate",
+   "emi_amount": "From INR 1,200 per month",
+   "emi_numeric": 1200.0,
+   "salary_outcomes": [
+    {
+     "job_title": "Tax Consultant",
+     "salary_numeric": 1100000,
+     "salary_display": "INR 11.0 LPA"
+    },
+    {
+     "job_title": "Investment Analyst",
+     "salary_numeric": 800000,
+     "salary_display": "INR 8.0 LPA"
+    },
+    {
+     "job_title": "Financial Analyst",
+     "salary_numeric": 900000,
+     "salary_display": "INR 9.0 LPA"
+    },
+    {
+     "job_title": "Accounts Manager",
+     "salary_numeric": 1300000,
+     "salary_display": "INR 13.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "commerce",
+    "mcom"
+   ],
+   "scholarship_available": true,
+   "scholarship_types": [
+    "Early Bird",
+    "Merit",
+    "Defence",
+    "Alumni"
+   ],
+   "career_tracks": [
+    "Finance"
+   ],
+   "finder_tags": [
+    "finance",
+    "mcom"
+   ],
+   "budget_bucket": "Under 50K",
+   "difficulty_level": "moderate",
+   "job_profiles": [
+    {
+     "job_title": "Tax Consultant",
+     "avg_salary": "INR 11.0 LPA",
+     "salary_numeric": 1100000
+    },
+    {
+     "job_title": "Investment Analyst",
+     "avg_salary": "INR 8.0 LPA",
+     "salary_numeric": 800000
+    },
+    {
+     "job_title": "Financial Analyst",
+     "avg_salary": "INR 9.0 LPA",
+     "salary_numeric": 900000
+    },
+    {
+     "job_title": "Accounts Manager",
+     "avg_salary": "INR 13.0 LPA",
+     "salary_numeric": 1300000
+    }
+   ],
+   "reviews": [
+    {
+     "review_id": "rev-5806",
+     "reviewer_name": "Test Reviewer 1",
+     "rating": 4.1,
+     "theme": "faculty",
+     "review_text": "The faculty members are industry-experienced and explain concepts clearly during live sessions."
+    },
+    {
+     "review_id": "rev-3385",
+     "reviewer_name": "Test Reviewer 2",
+     "rating": 4.3,
+     "theme": "flexibility",
+     "review_text": "The flexible schedule made it easy to continue working while studying for the degree."
+    },
+    {
+     "review_id": "rev-3950",
+     "reviewer_name": "Test Reviewer 3",
+     "rating": 3.8,
+     "theme": "career growth",
+     "review_text": "Completing this program helped me get a promotion and take on more responsibility at work."
+    }
+   ],
+   "accreditations": [
+    {
+     "type": "AIU",
+     "value": "Recognized"
+    },
+    {
+     "type": "NIRF",
+     "value": "Ranked"
+    },
+    {
+     "type": "NAAC",
+     "value": "Accredited"
+    },
+    {
+     "type": "ISO 9001:2015",
+     "value": "Certified"
+    }
+   ],
+   "admission_steps": [
+    "Fill the online application form",
+    "Upload required academic documents",
+    "Pay the registration fee",
+    "Receive counselor verification call",
+    "Complete fee payment for the first semester",
+    "Get enrollment confirmation and LMS access"
+   ],
+   "validity": "UGC-entitled degree valid for employment, higher education, and government jobs where applicable.",
+   "highlights": [
+    {
+     "highlight_title": "Live interactive sessions",
+     "highlight_description": "Weekly live sessions conducted by experienced faculty members."
+    },
+    {
+     "highlight_title": "Flexible learning",
+     "highlight_description": "Study at your own pace with recorded lecture access."
+    },
+    {
+     "highlight_title": "Peer networking",
+     "highlight_description": "Access to alumni network and peer learning groups."
+    },
+    {
+     "highlight_title": "Dedicated career services",
+     "highlight_description": "One-on-one career counseling and resume-building support."
+    },
+    {
+     "highlight_title": "Industry-aligned curriculum",
+     "highlight_description": "Curriculum updated regularly in consultation with industry experts."
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Is this degree valid for government jobs?",
+     "answer": "Yes, degrees from UGC-entitled institutions are valid for employment and higher studies, including government roles."
+    },
+    {
+     "question": "Is this program UGC-entitled?",
+     "answer": "Yes, eligible online and distance programs referenced here are UGC entitled or recognized."
+    },
+    {
+     "question": "Do I get placement assistance?",
+     "answer": "Yes, dedicated placement support and career services are provided to enrolled learners."
+    },
+    {
+     "question": "Is there an entrance exam for admission?",
+     "answer": "Most programs offer direct admission based on eligibility; some specializations may require a screening interview."
+    },
+    {
+     "question": "What is the duration of the program?",
+     "answer": "The program duration varies by course, typically ranging from 1 to 3 years."
+    },
+    {
+     "question": "Is the degree recognized abroad?",
+     "answer": "Degrees are recognized in India; recognition abroad depends on the destination country's equivalence policies."
+    },
+    {
+     "question": "What is the mode of examination?",
+     "answer": "Examinations are conducted online through a remote-proctored system."
+    },
+    {
+     "question": "What are the eligibility criteria?",
+     "answer": "Eligibility varies by program and generally requires a recognized degree with minimum aggregate marks."
+    }
+   ],
+   "lead_tags": [
+    "mcom",
+    "finance"
+   ],
+   "_edge_case_notes": [
+    "very_cheap_course"
+   ],
+   "starting_fee_numeric": 14000,
+   "total_fee_numeric": 28000,
+   "average_rating": 4.07,
+   "review_count": 3,
+   "discipline": "commerce",
+   "search_keywords": [
+    "mcom",
+    "Beta University online mcom",
+    "Beta University",
+    "beta online",
+    "beta distance"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Finance"
+    ],
+    "budget_bucket": "Under 50K",
+    "difficulty_level": "moderate",
+    "roi_tags": [
+     "commerce",
+     "mcom"
+    ]
+   },
+   "normalized_search_keywords": [
+    "beta",
+    "Beta University",
+    "Beta University online",
+    "Beta University online mcom",
+    "betaprofessional",
+    "betaprofessionalmcom",
+    "betaprofessionaluniversity",
+    "betaprofessionaluniversityonline",
+    "betaprofessionaluniversityonlinemcom",
+    "beta",
+    "beta distance",
+    "beta online",
+    "lpudistance",
+    "lpuonline",
+    "mcom",
+    "professional"
+   ],
+   "recommendation_attributes": {
+    "working_professional": true,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": false,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Tax Consultant",
+    "Investment Analyst",
+    "Financial Analyst",
+    "Accounts Manager"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "starting",
+    "billing_cycle": "semester"
+   }
+  },
+  {
+   "id": "spec-alpha-mca-cloud-computing",
+   "slug": "alpha-mca-cloud-computing",
+   "category": "specialization",
+   "aliases": [
+    "cloud computing"
+   ],
+   "specialization_name": "Cloud Computing",
+   "linked_university": "uni-alpha",
+   "linked_course": "course-alpha-mca",
+   "university_name": "Alpha University Online",
+   "program_name": "MCA",
+   "hero_description": "MCA with a specialization in Cloud Computing offered by Alpha University Online.",
+   "duration": "2 Years",
+   "mode": "Distance",
+   "total_fee": "INR 161,023",
+   "fee_numeric": 161023,
+   "emi_numeric": 6700.0,
+   "eligibility_summary": "Bachelor's degree in any discipline",
+   "eligibility_requirements": [
+    "Bachelor's degree in any discipline",
+    "Minimum 50% aggregate marks"
+   ],
+   "eligibility_category": "graduate",
+   "salary_outcomes": [
+    {
+     "job_title": "Business Analyst",
+     "salary_numeric": 400000,
+     "salary_display": "INR 4.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "technology",
+    "mca",
+    "analytics"
+   ],
+   "career_tracks": [
+    "Analytics"
+   ],
+   "finder_tags": [
+    "analytics",
+    "mca"
+   ],
+   "budget_bucket": "1.5L-2L",
+   "difficulty_level": "moderate",
+   "career_quiz_categories": [
+    "analytics"
+   ],
+   "job_profiles": [
+    {
+     "job_title": "Business Analyst",
+     "avg_salary": "INR 4.0 LPA",
+     "salary_numeric": 400000
+    }
+   ],
+   "lead_tags": [
+    "mca",
+    "analytics",
+    "cloud-computing"
+   ],
+   "_edge_case_notes": [
+    "single_job_profile"
+   ],
+   "total_fee_numeric": 161023,
+   "parent_course": "mca",
+   "discipline": "technology",
+   "search_keywords": [
+    "cloud computing",
+    "mca",
+    "mca cloud computing",
+    "alpha",
+    "alpha online",
+    "alpha university"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Analytics"
+    ],
+    "budget_bucket": "1.5L-2L",
+    "difficulty_level": "moderate",
+    "roi_tags": [
+     "technology",
+     "mca",
+     "analytics"
+    ]
+   },
+   "normalized_search_keywords": [
+    "access",
+    "cloud",
+    "cloud computing",
+    "cloudcomputing",
+    "computing",
+    "global",
+    "mca",
+    "mca cloud computing",
+    "mcacloudcomputing",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha global access",
+    "alpha online",
+    "alpha university",
+    "alphaglobalaccess",
+    "alphaonline",
+    "alphauniversity"
+   ],
+   "recommendation_attributes": {
+    "working_professional": true,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": false,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Business Analyst"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "total",
+    "billing_cycle": "total"
+   }
+  },
+  {
+   "id": "spec-alpha-mcom-financial-management",
+   "slug": "alpha-mcom-financial-management",
+   "category": "specialization",
+   "aliases": [
+    "financial management"
+   ],
+   "specialization_name": "Financial Management",
+   "linked_university": "uni-alpha",
+   "linked_course": "course-alpha-mcom",
+   "university_name": "Alpha University Online",
+   "program_name": "MCom",
+   "hero_description": "MCom with a specialization in Financial Management offered by Alpha University Online.",
+   "duration": "2 Years",
+   "mode": "Online",
+   "total_fee": "INR 234,942",
+   "fee_numeric": 234942,
+   "emi_numeric": 9800.0,
+   "eligibility_summary": "Bachelor's degree in any discipline",
+   "eligibility_requirements": [
+    "Bachelor's degree in any discipline",
+    "Minimum 50% aggregate marks"
+   ],
+   "eligibility_category": "graduate",
+   "salary_outcomes": [
+    {
+     "job_title": "Investment Analyst",
+     "salary_numeric": 500000,
+     "salary_display": "INR 5.0 LPA"
+    },
+    {
+     "job_title": "Tax Consultant",
+     "salary_numeric": 600000,
+     "salary_display": "INR 6.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "commerce",
+    "finance",
+    "mcom"
+   ],
+   "career_tracks": [
+    "Finance"
+   ],
+   "finder_tags": [
+    "finance",
+    "mcom"
+   ],
+   "budget_bucket": "2L-3L",
+   "difficulty_level": "beginner-friendly",
+   "career_quiz_categories": [
+    "finance"
+   ],
+   "job_profiles": [
+    {
+     "job_title": "Investment Analyst",
+     "avg_salary": "INR 5.0 LPA",
+     "salary_numeric": 500000
+    },
+    {
+     "job_title": "Tax Consultant",
+     "avg_salary": "INR 6.0 LPA",
+     "salary_numeric": 600000
+    }
+   ],
+   "lead_tags": [
+    "mcom",
+    "finance",
+    "financial-management"
+   ],
+   "_edge_case_notes": [],
+   "total_fee_numeric": 234942,
+   "parent_course": "mcom",
+   "discipline": "commerce",
+   "search_keywords": [
+    "financial management",
+    "mcom",
+    "mcom financial management",
+    "alpha",
+    "alpha online",
+    "alpha university"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Finance"
+    ],
+    "budget_bucket": "2L-3L",
+    "difficulty_level": "beginner-friendly",
+    "roi_tags": [
+     "commerce",
+     "finance",
+     "mcom"
+    ]
+   },
+   "normalized_search_keywords": [
+    "access",
+    "financial",
+    "financial management",
+    "financialmanagement",
+    "global",
+    "management",
+    "mcom",
+    "mcom financial management",
+    "mcomfinancialmanagement",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha global access",
+    "alpha online",
+    "alpha university",
+    "alphaglobalaccess",
+    "alphaonline",
+    "alphauniversity"
+   ],
+   "recommendation_attributes": {
+    "working_professional": true,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": false,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Investment Analyst",
+    "Tax Consultant"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "total",
+    "billing_cycle": "total"
+   }
+  },
+  {
+   "id": "spec-alpha-bca-cloud-technologies",
+   "slug": "alpha-bca-cloud-technologies",
+   "category": "specialization",
+   "aliases": [
+    "cloud technologies"
+   ],
+   "specialization_name": "Cloud Technologies",
+   "linked_university": "uni-alpha",
+   "linked_course": "course-alpha-bca",
+   "university_name": "Alpha University Online",
+   "program_name": "BCA",
+   "hero_description": "BCA with a specialization in Cloud Technologies offered by Alpha University Online.",
+   "duration": "3 Years",
+   "mode": "Online",
+   "total_fee": "INR 62,016",
+   "fee_numeric": 62016,
+   "emi_numeric": 2600.0,
+   "eligibility_summary": "10+2 in any stream",
+   "eligibility_requirements": [
+    "10+2 in any stream",
+    "Minimum 45% aggregate marks"
+   ],
+   "eligibility_category": "undergraduate",
+   "salary_outcomes": [
+    {
+     "job_title": "Data Analyst",
+     "salary_numeric": 1400000,
+     "salary_display": "INR 14.0 LPA"
+    },
+    {
+     "job_title": "Business Analyst",
+     "salary_numeric": 400000,
+     "salary_display": "INR 4.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "bca",
+    "undergraduate",
+    "analytics"
+   ],
+   "career_tracks": [
+    "Analytics"
+   ],
+   "finder_tags": [
+    "analytics",
+    "bca"
+   ],
+   "budget_bucket": "50K-1L",
+   "difficulty_level": "beginner-friendly",
+   "career_quiz_categories": [
+    "analytics"
+   ],
+   "job_profiles": [
+    {
+     "job_title": "Data Analyst",
+     "avg_salary": "INR 14.0 LPA",
+     "salary_numeric": 1400000
+    },
+    {
+     "job_title": "Business Analyst",
+     "avg_salary": "INR 4.0 LPA",
+     "salary_numeric": 400000
+    }
+   ],
+   "lead_tags": [
+    "bca",
+    "analytics",
+    "cloud-technologies"
+   ],
+   "_edge_case_notes": [],
+   "total_fee_numeric": 62016,
+   "parent_course": "bca",
+   "discipline": "technology",
+   "search_keywords": [
+    "cloud technologies",
+    "bca",
+    "bca cloud technologies",
+    "alpha",
+    "alpha online",
+    "alpha university"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Analytics"
+    ],
+    "budget_bucket": "50K-1L",
+    "difficulty_level": "beginner-friendly",
+    "roi_tags": [
+     "bca",
+     "undergraduate",
+     "analytics"
+    ]
+   },
+   "normalized_search_keywords": [
+    "access",
+    "bca",
+    "bca cloud technologies",
+    "bcacloudtechnologies",
+    "cloud",
+    "cloud technologies",
+    "cloudtechnologies",
+    "global",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha global access",
+    "alpha online",
+    "alpha university",
+    "alphaglobalaccess",
+    "alphaonline",
+    "alphauniversity",
+    "technologies"
+   ],
+   "recommendation_attributes": {
+    "working_professional": false,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": false,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Data Analyst",
+    "Business Analyst"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "total",
+    "billing_cycle": "total"
+   }
+  },
+  {
+   "id": "spec-alpha-bca-data-science",
+   "slug": "alpha-bca-data-science",
+   "category": "specialization",
+   "aliases": [
+    "data science"
+   ],
+   "specialization_name": "Data Science",
+   "linked_university": "uni-alpha",
+   "linked_course": "course-alpha-bca",
+   "university_name": "Alpha University Online",
+   "program_name": "BCA",
+   "hero_description": "BCA with a specialization in Data Science offered by Alpha University Online.",
+   "duration": "3 Years",
+   "mode": "Online",
+   "total_fee": "INR 65,993",
+   "fee_numeric": 65993,
+   "emi_numeric": 2700.0,
+   "eligibility_summary": "10+2 in any stream",
+   "eligibility_requirements": [
+    "10+2 in any stream",
+    "Minimum 45% aggregate marks"
+   ],
+   "eligibility_category": "undergraduate",
+   "salary_outcomes": [
+    {
+     "job_title": "Business Analyst",
+     "salary_numeric": 1300000,
+     "salary_display": "INR 13.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "bca",
+    "undergraduate",
+    "analytics"
+   ],
+   "career_tracks": [
+    "Analytics"
+   ],
+   "finder_tags": [
+    "analytics",
+    "bca"
+   ],
+   "budget_bucket": "50K-1L",
+   "difficulty_level": "beginner-friendly",
+   "career_quiz_categories": [
+    "analytics"
+   ],
+   "job_profiles": [
+    {
+     "job_title": "Business Analyst",
+     "avg_salary": "INR 13.0 LPA",
+     "salary_numeric": 1300000
+    }
+   ],
+   "lead_tags": [
+    "bca",
+    "analytics",
+    "data-science"
+   ],
+   "_edge_case_notes": [
+    "single_job_profile"
+   ],
+   "total_fee_numeric": 65993,
+   "parent_course": "bca",
+   "discipline": "technology",
+   "search_keywords": [
+    "data science",
+    "bca",
+    "bca data science",
+    "alpha",
+    "alpha online",
+    "alpha university"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Analytics"
+    ],
+    "budget_bucket": "50K-1L",
+    "difficulty_level": "beginner-friendly",
+    "roi_tags": [
+     "bca",
+     "undergraduate",
+     "analytics"
+    ]
+   },
+   "normalized_search_keywords": [
+    "access",
+    "bca",
+    "bca data science",
+    "bcadatascience",
+    "data",
+    "data science",
+    "datascience",
+    "global",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha global access",
+    "alpha online",
+    "alpha university",
+    "alphaglobalaccess",
+    "alphaonline",
+    "alphauniversity",
+    "science"
+   ],
+   "recommendation_attributes": {
+    "working_professional": false,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": false,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Business Analyst"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "total",
+    "billing_cycle": "total"
+   }
+  },
+  {
+   "id": "spec-alpha-msc-ai-and-ml-business-analytics",
+   "slug": "alpha-msc-ai-and-ml-business-analytics",
+   "category": "specialization",
+   "aliases": [
+    "business analytics"
+   ],
+   "specialization_name": "Business Analytics",
+   "linked_university": "uni-alpha",
+   "linked_course": "course-alpha-msc-ai-and-ml",
+   "university_name": "Alpha University Online",
+   "program_name": "MSc AI & ML",
+   "hero_description": "MSc AI & ML with a specialization in Business Analytics offered by Alpha University Online.",
+   "duration": "2 Years",
+   "mode": "Distance",
+   "total_fee": "INR 78,023",
+   "fee_numeric": 78023,
+   "emi_numeric": 3300.0,
+   "eligibility_summary": "Bachelor's degree in any discipline",
+   "eligibility_requirements": [
+    "Bachelor's degree in any discipline",
+    "Minimum 50% aggregate marks"
+   ],
+   "eligibility_category": "graduate",
+   "salary_outcomes": [
+    {
+     "job_title": "Cloud Engineer",
+     "salary_numeric": 1400000,
+     "salary_display": "INR 14.0 LPA"
+    },
+    {
+     "job_title": "Security Analyst",
+     "salary_numeric": 1000000,
+     "salary_display": "INR 10.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "technology",
+    "analytics",
+    "msc"
+   ],
+   "career_tracks": [
+    "Analytics"
+   ],
+   "finder_tags": [
+    "analytics",
+    "msc"
+   ],
+   "budget_bucket": "50K-1L",
+   "difficulty_level": "beginner-friendly",
+   "career_quiz_categories": [
+    "analytics"
+   ],
+   "job_profiles": [
+    {
+     "job_title": "Cloud Engineer",
+     "avg_salary": "INR 14.0 LPA",
+     "salary_numeric": 1400000
+    },
+    {
+     "job_title": "Security Analyst",
+     "avg_salary": "INR 10.0 LPA",
+     "salary_numeric": 1000000
+    }
+   ],
+   "lead_tags": [
+    "msc",
+    "analytics",
+    "business-analytics"
+   ],
+   "_edge_case_notes": [],
+   "total_fee_numeric": 78023,
+   "parent_course": "msc",
+   "discipline": "analytics",
+   "search_keywords": [
+    "business analytics",
+    "msc ai & ml",
+    "msc ai & ml business analytics",
+    "alpha",
+    "alpha online",
+    "alpha university"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Analytics"
+    ],
+    "budget_bucket": "50K-1L",
+    "difficulty_level": "beginner-friendly",
+    "roi_tags": [
+     "technology",
+     "analytics",
+     "msc"
+    ]
+   },
+   "normalized_search_keywords": [
+    "access",
+    "analytics",
+    "business",
+    "business analytics",
+    "businessanalytics",
+    "global",
+    "alpha",
+    "msc",
+    "msc ai  ml",
+    "msc ai  ml business analytics",
+    "mscaiml",
+    "mscaimlbusinessanalytics",
+    "mscbusinessanalytics",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha global access",
+    "alpha online",
+    "alpha university",
+    "alphaglobalaccess",
+    "alphaonline",
+    "alphauniversity"
+   ],
+   "recommendation_attributes": {
+    "working_professional": true,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": true,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Cloud Engineer",
+    "Security Analyst"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "total",
+    "billing_cycle": "total"
+   }
+  },
+  {
+   "id": "spec-alpha-msc-ai-and-ml-data-science",
+   "slug": "alpha-msc-ai-and-ml-data-science",
+   "category": "specialization",
+   "aliases": [
+    "data science"
+   ],
+   "specialization_name": "Data Science",
+   "linked_university": "uni-alpha",
+   "linked_course": "course-alpha-msc-ai-and-ml",
+   "university_name": "Alpha University Online",
+   "program_name": "MSc AI & ML",
+   "hero_description": "MSc AI & ML with a specialization in Data Science offered by Alpha University Online.",
+   "duration": "2 Years",
+   "mode": "Distance",
+   "total_fee": "INR 78,626",
+   "fee_numeric": 78626,
+   "emi_numeric": 3300.0,
+   "eligibility_summary": "Bachelor's degree in any discipline",
+   "eligibility_requirements": [
+    "Bachelor's degree in any discipline",
+    "Minimum 50% aggregate marks"
+   ],
+   "eligibility_category": "graduate",
+   "salary_outcomes": [
+    {
+     "job_title": "Data Scientist",
+     "salary_numeric": 1100000,
+     "salary_display": "INR 11.0 LPA"
+    },
+    {
+     "job_title": "Data Analyst",
+     "salary_numeric": 700000,
+     "salary_display": "INR 7.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "technology",
+    "analytics",
+    "msc"
+   ],
+   "career_tracks": [
+    "Analytics"
+   ],
+   "finder_tags": [
+    "analytics",
+    "msc"
+   ],
+   "budget_bucket": "50K-1L",
+   "difficulty_level": "moderate",
+   "career_quiz_categories": [
+    "analytics"
+   ],
+   "job_profiles": [
+    {
+     "job_title": "Data Scientist",
+     "avg_salary": "INR 11.0 LPA",
+     "salary_numeric": 1100000
+    },
+    {
+     "job_title": "Data Analyst",
+     "avg_salary": "INR 7.0 LPA",
+     "salary_numeric": 700000
+    }
+   ],
+   "lead_tags": [
+    "msc",
+    "analytics",
+    "data-science"
+   ],
+   "_edge_case_notes": [],
+   "total_fee_numeric": 78626,
+   "parent_course": "msc",
+   "discipline": "analytics",
+   "search_keywords": [
+    "data science",
+    "msc ai & ml",
+    "msc ai & ml data science",
+    "alpha",
+    "alpha online",
+    "alpha university"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Analytics"
+    ],
+    "budget_bucket": "50K-1L",
+    "difficulty_level": "moderate",
+    "roi_tags": [
+     "technology",
+     "analytics",
+     "msc"
+    ]
+   },
+   "normalized_search_keywords": [
+    "access",
+    "data",
+    "data science",
+    "datascience",
+    "global",
+    "alpha",
+    "msc",
+    "msc ai  ml",
+    "msc ai  ml data science",
+    "mscaiml",
+    "mscaimldatascience",
+    "mscdatascience",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha",
+    "alpha global access",
+    "alpha online",
+    "alpha university",
+    "alphaglobalaccess",
+    "alphaonline",
+    "alphauniversity",
+    "science"
+   ],
+   "recommendation_attributes": {
+    "working_professional": true,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": true,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Data Scientist",
+    "Data Analyst"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "total",
+    "billing_cycle": "total"
+   }
+  },
+  {
+   "id": "spec-beta-bca-cloud-technologies",
+   "slug": "beta-bca-cloud-technologies",
+   "category": "specialization",
+   "aliases": [
+    "cloud technologies"
+   ],
+   "specialization_name": "Cloud Technologies",
+   "linked_university": "uni-beta",
+   "linked_course": "course-beta-bca",
+   "university_name": "Beta University Online",
+   "program_name": "BCA",
+   "hero_description": "BCA with a specialization in Cloud Technologies offered by Beta University Online.",
+   "duration": "3 Years",
+   "mode": "Distance",
+   "total_fee": "INR 172,458",
+   "fee_numeric": 172458,
+   "emi_numeric": 7200.0,
+   "eligibility_summary": "10+2 in any stream",
+   "eligibility_requirements": [
+    "10+2 in any stream",
+    "Minimum 45% aggregate marks"
+   ],
+   "eligibility_category": "undergraduate",
+   "salary_outcomes": [
+    {
+     "job_title": "ML Engineer",
+     "salary_numeric": 1100000,
+     "salary_display": "INR 11.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "bca",
+    "undergraduate",
+    "analytics"
+   ],
+   "career_tracks": [
+    "Analytics"
+   ],
+   "finder_tags": [
+    "analytics",
+    "bca"
+   ],
+   "budget_bucket": "1.5L-2L",
+   "difficulty_level": "moderate",
+   "career_quiz_categories": [
+    "analytics"
+   ],
+   "job_profiles": [
+    {
+     "job_title": "ML Engineer",
+     "avg_salary": "INR 11.0 LPA",
+     "salary_numeric": 1100000
+    }
+   ],
+   "lead_tags": [
+    "bca",
+    "analytics",
+    "cloud-technologies"
+   ],
+   "_edge_case_notes": [
+    "single_job_profile"
+   ],
+   "total_fee_numeric": 172458,
+   "parent_course": "bca",
+   "discipline": "technology",
+   "search_keywords": [
+    "cloud technologies",
+    "bca",
+    "bca cloud technologies",
+    "Beta University",
+    "beta online",
+    "beta distance"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Analytics"
+    ],
+    "budget_bucket": "1.5L-2L",
+    "difficulty_level": "moderate",
+    "roi_tags": [
+     "bca",
+     "undergraduate",
+     "analytics"
+    ]
+   },
+   "normalized_search_keywords": [
+    "bca",
+    "bca cloud technologies",
+    "bcacloudtechnologies",
+    "cloud",
+    "cloud technologies",
+    "cloudtechnologies",
+    "beta",
+    "Beta University",
+    "Beta University online",
+    "betaprofessional",
+    "betaprofessionaluniversity",
+    "betaprofessionaluniversityonline",
+    "beta",
+    "beta distance",
+    "beta online",
+    "lpudistance",
+    "lpuonline",
+    "professional",
+    "technologies"
+   ],
+   "recommendation_attributes": {
+    "working_professional": false,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": false,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "ML Engineer"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "total",
+    "billing_cycle": "total"
+   }
+  },
+  {
+   "id": "spec-beta-mca-ai-and-machine-learning",
+   "slug": "beta-mca-ai-and-machine-learning",
+   "category": "specialization",
+   "aliases": [
+    "ai & machine learning"
+   ],
+   "specialization_name": "AI & Machine Learning",
+   "linked_university": "uni-beta",
+   "linked_course": "course-beta-mca",
+   "university_name": "Beta University Online",
+   "program_name": "MCA",
+   "hero_description": "MCA with a specialization in AI & Machine Learning offered by Beta University Online.",
+   "duration": "2 Years",
+   "mode": "Distance",
+   "total_fee": "INR 161,114",
+   "fee_numeric": 161114,
+   "emi_numeric": 6700.0,
+   "eligibility_summary": "Bachelor's degree in any discipline",
+   "eligibility_requirements": [
+    "Bachelor's degree in any discipline",
+    "Minimum 50% aggregate marks"
+   ],
+   "eligibility_category": "graduate",
+   "salary_outcomes": [
+    {
+     "job_title": "Business Analyst",
+     "salary_numeric": 1200000,
+     "salary_display": "INR 12.0 LPA"
+    },
+    {
+     "job_title": "Data Analyst",
+     "salary_numeric": 1400000,
+     "salary_display": "INR 14.0 LPA"
+    },
+    {
+     "job_title": "ML Engineer",
+     "salary_numeric": 1100000,
+     "salary_display": "INR 11.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "technology",
+    "mca",
+    "analytics"
+   ],
+   "career_tracks": [
+    "Analytics"
+   ],
+   "finder_tags": [
+    "analytics",
+    "mca"
+   ],
+   "budget_bucket": "1.5L-2L",
+   "difficulty_level": "beginner-friendly",
+   "career_quiz_categories": [
+    "analytics"
+   ],
+   "job_profiles": [
+    {
+     "job_title": "Business Analyst",
+     "avg_salary": "INR 12.0 LPA",
+     "salary_numeric": 1200000
+    },
+    {
+     "job_title": "Data Analyst",
+     "avg_salary": "INR 14.0 LPA",
+     "salary_numeric": 1400000
+    },
+    {
+     "job_title": "ML Engineer",
+     "avg_salary": "INR 11.0 LPA",
+     "salary_numeric": 1100000
+    }
+   ],
+   "lead_tags": [
+    "mca",
+    "analytics",
+    "ai-&-machine-learning"
+   ],
+   "_edge_case_notes": [],
+   "total_fee_numeric": 161114,
+   "parent_course": "mca",
+   "discipline": "technology",
+   "search_keywords": [
+    "ai & machine learning",
+    "mca",
+    "mca ai & machine learning",
+    "Beta University",
+    "beta online",
+    "beta distance"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Analytics"
+    ],
+    "budget_bucket": "1.5L-2L",
+    "difficulty_level": "beginner-friendly",
+    "roi_tags": [
+     "technology",
+     "mca",
+     "analytics"
+    ]
+   },
+   "normalized_search_keywords": [
+    "ai  machine learning",
+    "aimachinelearning",
+    "learning",
+    "beta",
+    "Beta University",
+    "Beta University online",
+    "betaprofessional",
+    "betaprofessionaluniversity",
+    "betaprofessionaluniversityonline",
+    "beta",
+    "beta distance",
+    "beta online",
+    "lpudistance",
+    "lpuonline",
+    "machine",
+    "machinelearning",
+    "mca",
+    "mca ai  machine learning",
+    "mcaaimachinelearning",
+    "mcamachinelearning",
+    "professional"
+   ],
+   "recommendation_attributes": {
+    "working_professional": true,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": false,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Business Analyst",
+    "Data Analyst",
+    "ML Engineer"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "total",
+    "billing_cycle": "total"
+   }
+  },
+  {
+   "id": "spec-beta-mca-cyber-security",
+   "slug": "beta-mca-cyber-security",
+   "category": "specialization",
+   "aliases": [
+    "cyber security"
+   ],
+   "specialization_name": "Cyber Security",
+   "linked_university": "uni-beta",
+   "linked_course": "course-beta-mca",
+   "university_name": "Beta University Online",
+   "program_name": "MCA",
+   "hero_description": "MCA with a specialization in Cyber Security offered by Beta University Online.",
+   "duration": "2 Years",
+   "mode": "Distance",
+   "total_fee": "INR 162,921",
+   "fee_numeric": 162921,
+   "emi_numeric": 6800.0,
+   "eligibility_summary": "Bachelor's degree in any discipline",
+   "eligibility_requirements": [
+    "Bachelor's degree in any discipline",
+    "Minimum 50% aggregate marks"
+   ],
+   "eligibility_category": "graduate",
+   "salary_outcomes": [
+    {
+     "job_title": "ML Engineer",
+     "salary_numeric": 1100000,
+     "salary_display": "INR 11.0 LPA"
+    },
+    {
+     "job_title": "Security Analyst",
+     "salary_numeric": 900000,
+     "salary_display": "INR 9.0 LPA"
+    },
+    {
+     "job_title": "Business Analyst",
+     "salary_numeric": 1000000,
+     "salary_display": "INR 10.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "technology",
+    "mca",
+    "analytics"
+   ],
+   "career_tracks": [
+    "Analytics"
+   ],
+   "finder_tags": [
+    "analytics",
+    "mca"
+   ],
+   "budget_bucket": "1.5L-2L",
+   "difficulty_level": "moderate",
+   "career_quiz_categories": [
+    "analytics"
+   ],
+   "job_profiles": [
+    {
+     "job_title": "ML Engineer",
+     "avg_salary": "INR 11.0 LPA",
+     "salary_numeric": 1100000
+    },
+    {
+     "job_title": "Security Analyst",
+     "avg_salary": "INR 9.0 LPA",
+     "salary_numeric": 900000
+    },
+    {
+     "job_title": "Business Analyst",
+     "avg_salary": "INR 10.0 LPA",
+     "salary_numeric": 1000000
+    }
+   ],
+   "lead_tags": [
+    "mca",
+    "analytics",
+    "cyber-security"
+   ],
+   "_edge_case_notes": [],
+   "total_fee_numeric": 162921,
+   "parent_course": "mca",
+   "discipline": "technology",
+   "search_keywords": [
+    "cyber security",
+    "mca",
+    "mca cyber security",
+    "Beta University",
+    "beta online",
+    "beta distance"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Analytics"
+    ],
+    "budget_bucket": "1.5L-2L",
+    "difficulty_level": "moderate",
+    "roi_tags": [
+     "technology",
+     "mca",
+     "analytics"
+    ]
+   },
+   "normalized_search_keywords": [
+    "cyber",
+    "cyber security",
+    "cybersecurity",
+    "beta",
+    "Beta University",
+    "Beta University online",
+    "betaprofessional",
+    "betaprofessionaluniversity",
+    "betaprofessionaluniversityonline",
+    "beta",
+    "beta distance",
+    "beta online",
+    "lpudistance",
+    "lpuonline",
+    "mca",
+    "mca cyber security",
+    "mcacybersecurity",
+    "professional",
+    "security"
+   ],
+   "recommendation_attributes": {
+    "working_professional": true,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": false,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "ML Engineer",
+    "Security Analyst",
+    "Business Analyst"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "total",
+    "billing_cycle": "total"
+   }
+  },
+  {
+   "id": "spec-beta-mca-cloud-computing",
+   "slug": "beta-mca-cloud-computing",
+   "category": "specialization",
+   "aliases": [
+    "cloud computing"
+   ],
+   "specialization_name": "Cloud Computing",
+   "linked_university": "uni-beta",
+   "linked_course": "course-beta-mca",
+   "university_name": "Beta University Online",
+   "program_name": "MCA",
+   "hero_description": "MCA with a specialization in Cloud Computing offered by Beta University Online.",
+   "duration": "2 Years",
+   "mode": "Distance",
+   "total_fee": "INR 165,122",
+   "fee_numeric": 165122,
+   "emi_numeric": 6900.0,
+   "eligibility_summary": "Bachelor's degree in any discipline",
+   "eligibility_requirements": [
+    "Bachelor's degree in any discipline",
+    "Minimum 50% aggregate marks"
+   ],
+   "eligibility_category": "graduate",
+   "salary_outcomes": [
+    {
+     "job_title": "Business Analyst",
+     "salary_numeric": 1000000,
+     "salary_display": "INR 10.0 LPA"
+    },
+    {
+     "job_title": "Data Analyst",
+     "salary_numeric": 1100000,
+     "salary_display": "INR 11.0 LPA"
+    },
+    {
+     "job_title": "Data Scientist",
+     "salary_numeric": 800000,
+     "salary_display": "INR 8.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "technology",
+    "mca",
+    "analytics"
+   ],
+   "career_tracks": [
+    "Analytics"
+   ],
+   "finder_tags": [
+    "analytics",
+    "mca"
+   ],
+   "budget_bucket": "1.5L-2L",
+   "difficulty_level": "rigorous",
+   "career_quiz_categories": [
+    "analytics"
+   ],
+   "job_profiles": [
+    {
+     "job_title": "Business Analyst",
+     "avg_salary": "INR 10.0 LPA",
+     "salary_numeric": 1000000
+    },
+    {
+     "job_title": "Data Analyst",
+     "avg_salary": "INR 11.0 LPA",
+     "salary_numeric": 1100000
+    },
+    {
+     "job_title": "Data Scientist",
+     "avg_salary": "INR 8.0 LPA",
+     "salary_numeric": 800000
+    }
+   ],
+   "lead_tags": [
+    "mca",
+    "analytics",
+    "cloud-computing"
+   ],
+   "_edge_case_notes": [],
+   "total_fee_numeric": 165122,
+   "parent_course": "mca",
+   "discipline": "technology",
+   "search_keywords": [
+    "cloud computing",
+    "mca",
+    "mca cloud computing",
+    "Beta University",
+    "beta online",
+    "beta distance"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Analytics"
+    ],
+    "budget_bucket": "1.5L-2L",
+    "difficulty_level": "rigorous",
+    "roi_tags": [
+     "technology",
+     "mca",
+     "analytics"
+    ]
+   },
+   "normalized_search_keywords": [
+    "cloud",
+    "cloud computing",
+    "cloudcomputing",
+    "computing",
+    "beta",
+    "Beta University",
+    "Beta University online",
+    "betaprofessional",
+    "betaprofessionaluniversity",
+    "betaprofessionaluniversityonline",
+    "beta",
+    "beta distance",
+    "beta online",
+    "lpudistance",
+    "lpuonline",
+    "mca",
+    "mca cloud computing",
+    "mcacloudcomputing",
+    "professional"
+   ],
+   "recommendation_attributes": {
+    "working_professional": true,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": false,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Business Analyst",
+    "Data Analyst",
+    "Data Scientist"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "total",
+    "billing_cycle": "total"
+   }
+  },
+  {
+   "id": "spec-beta-bba-finance",
+   "slug": "beta-bba-finance",
+   "category": "specialization",
+   "aliases": [
+    "finance"
+   ],
+   "specialization_name": "Finance",
+   "linked_university": "uni-beta",
+   "linked_course": "course-beta-bba",
+   "university_name": "Beta University Online",
+   "program_name": "BBA",
+   "hero_description": "BBA with a specialization in Finance offered by Beta University Online.",
+   "duration": "3 Years",
+   "mode": "Online",
+   "total_fee": "INR 190,052",
+   "fee_numeric": 190052,
+   "emi_numeric": 7900.0,
+   "eligibility_summary": "10+2 in any stream",
+   "eligibility_requirements": [
+    "10+2 in any stream",
+    "Minimum 45% aggregate marks"
+   ],
+   "eligibility_category": "undergraduate",
+   "salary_outcomes": [
+    {
+     "job_title": "Accounts Manager",
+     "salary_numeric": 500000,
+     "salary_display": "INR 5.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "bba",
+    "undergraduate",
+    "finance"
+   ],
+   "career_tracks": [
+    "Finance"
+   ],
+   "finder_tags": [
+    "finance",
+    "bba"
+   ],
+   "budget_bucket": "1.5L-2L",
+   "difficulty_level": "moderate",
+   "career_quiz_categories": [
+    "finance"
+   ],
+   "job_profiles": [
+    {
+     "job_title": "Accounts Manager",
+     "avg_salary": "INR 5.0 LPA",
+     "salary_numeric": 500000
+    }
+   ],
+   "lead_tags": [
+    "bba",
+    "finance",
+    "finance"
+   ],
+   "_edge_case_notes": [
+    "single_job_profile"
+   ],
+   "total_fee_numeric": 190052,
+   "parent_course": "bba",
+   "discipline": "management",
+   "search_keywords": [
+    "finance",
+    "bba",
+    "bba finance",
+    "Beta University",
+    "beta online",
+    "beta distance"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Finance"
+    ],
+    "budget_bucket": "1.5L-2L",
+    "difficulty_level": "moderate",
+    "roi_tags": [
+     "bba",
+     "undergraduate",
+     "finance"
+    ]
+   },
+   "normalized_search_keywords": [
+    "bba",
+    "bba finance",
+    "bbafinance",
+    "finance",
+    "beta",
+    "Beta University",
+    "Beta University online",
+    "betaprofessional",
+    "betaprofessionaluniversity",
+    "betaprofessionaluniversityonline",
+    "beta",
+    "beta distance",
+    "beta online",
+    "lpudistance",
+    "lpuonline",
+    "professional"
+   ],
+   "recommendation_attributes": {
+    "working_professional": false,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": false,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Accounts Manager"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "total",
+    "billing_cycle": "total"
+   }
+  },
+  {
+   "id": "spec-beta-mcom-financial-management",
+   "slug": "beta-mcom-financial-management",
+   "category": "specialization",
+   "aliases": [
+    "financial management"
+   ],
+   "specialization_name": "Financial Management",
+   "linked_university": "uni-beta",
+   "linked_course": "course-beta-mcom",
+   "university_name": "Beta University Online",
+   "program_name": "MCom",
+   "hero_description": "MCom with a specialization in Financial Management offered by Beta University Online.",
+   "duration": "3 Years",
+   "mode": "Distance",
+   "total_fee": "INR 32,416",
+   "fee_numeric": 32416,
+   "emi_numeric": 1400.0,
+   "eligibility_summary": "Bachelor's degree in any discipline",
+   "eligibility_requirements": [
+    "Bachelor's degree in any discipline",
+    "Minimum 50% aggregate marks"
+   ],
+   "eligibility_category": "graduate",
+   "salary_outcomes": [
+    {
+     "job_title": "Financial Analyst",
+     "salary_numeric": 700000,
+     "salary_display": "INR 7.0 LPA"
+    },
+    {
+     "job_title": "Investment Analyst",
+     "salary_numeric": 1400000,
+     "salary_display": "INR 14.0 LPA"
+    },
+    {
+     "job_title": "Tax Consultant",
+     "salary_numeric": 1400000,
+     "salary_display": "INR 14.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "commerce",
+    "finance",
+    "mcom"
+   ],
+   "career_tracks": [
+    "Finance"
+   ],
+   "finder_tags": [
+    "finance",
+    "mcom"
+   ],
+   "budget_bucket": "Under 50K",
+   "difficulty_level": "beginner-friendly",
+   "career_quiz_categories": [
+    "finance"
+   ],
+   "job_profiles": [
+    {
+     "job_title": "Financial Analyst",
+     "avg_salary": "INR 7.0 LPA",
+     "salary_numeric": 700000
+    },
+    {
+     "job_title": "Investment Analyst",
+     "avg_salary": "INR 14.0 LPA",
+     "salary_numeric": 1400000
+    },
+    {
+     "job_title": "Tax Consultant",
+     "avg_salary": "INR 14.0 LPA",
+     "salary_numeric": 1400000
+    }
+   ],
+   "lead_tags": [
+    "mcom",
+    "finance",
+    "financial-management"
+   ],
+   "_edge_case_notes": [],
+   "total_fee_numeric": 32416,
+   "parent_course": "mcom",
+   "discipline": "commerce",
+   "search_keywords": [
+    "financial management",
+    "mcom",
+    "mcom financial management",
+    "Beta University",
+    "beta online",
+    "beta distance"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Finance"
+    ],
+    "budget_bucket": "Under 50K",
+    "difficulty_level": "beginner-friendly",
+    "roi_tags": [
+     "commerce",
+     "finance",
+     "mcom"
+    ]
+   },
+   "normalized_search_keywords": [
+    "financial",
+    "financial management",
+    "financialmanagement",
+    "beta",
+    "Beta University",
+    "Beta University online",
+    "betaprofessional",
+    "betaprofessionaluniversity",
+    "betaprofessionaluniversityonline",
+    "beta",
+    "beta distance",
+    "beta online",
+    "lpudistance",
+    "lpuonline",
+    "management",
+    "mcom",
+    "mcom financial management",
+    "mcomfinancialmanagement",
+    "professional"
+   ],
+   "recommendation_attributes": {
+    "working_professional": true,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": false,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Financial Analyst",
+    "Investment Analyst",
+    "Tax Consultant"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "total",
+    "billing_cycle": "total"
+   }
+  },
+  {
+   "id": "spec-beta-mcom-taxation",
+   "slug": "beta-mcom-taxation",
+   "category": "specialization",
+   "aliases": [
+    "taxation"
+   ],
+   "specialization_name": "Taxation",
+   "linked_university": "uni-beta",
+   "linked_course": "course-beta-mcom",
+   "university_name": "Beta University Online",
+   "program_name": "MCom",
+   "hero_description": "MCom with a specialization in Taxation offered by Beta University Online.",
+   "duration": "3 Years",
+   "mode": "Distance",
+   "total_fee": "INR 28,451",
+   "fee_numeric": 28451,
+   "emi_numeric": 1200.0,
+   "eligibility_summary": "Bachelor's degree in any discipline",
+   "eligibility_requirements": [
+    "Bachelor's degree in any discipline",
+    "Minimum 50% aggregate marks"
+   ],
+   "eligibility_category": "graduate",
+   "salary_outcomes": [
+    {
+     "job_title": "Financial Analyst",
+     "salary_numeric": 1400000,
+     "salary_display": "INR 14.0 LPA"
+    },
+    {
+     "job_title": "Accounts Manager",
+     "salary_numeric": 500000,
+     "salary_display": "INR 5.0 LPA"
+    },
+    {
+     "job_title": "Tax Consultant",
+     "salary_numeric": 1100000,
+     "salary_display": "INR 11.0 LPA"
+    }
+   ],
+   "roi_tags": [
+    "commerce",
+    "finance",
+    "mcom"
+   ],
+   "career_tracks": [
+    "Finance"
+   ],
+   "finder_tags": [
+    "finance",
+    "mcom"
+   ],
+   "budget_bucket": "Under 50K",
+   "difficulty_level": "rigorous",
+   "career_quiz_categories": [
+    "finance"
+   ],
+   "job_profiles": [
+    {
+     "job_title": "Financial Analyst",
+     "avg_salary": "INR 14.0 LPA",
+     "salary_numeric": 1400000
+    },
+    {
+     "job_title": "Accounts Manager",
+     "avg_salary": "INR 5.0 LPA",
+     "salary_numeric": 500000
+    },
+    {
+     "job_title": "Tax Consultant",
+     "avg_salary": "INR 11.0 LPA",
+     "salary_numeric": 1100000
+    }
+   ],
+   "lead_tags": [
+    "mcom",
+    "finance",
+    "taxation"
+   ],
+   "_edge_case_notes": [],
+   "total_fee_numeric": 28451,
+   "parent_course": "mcom",
+   "discipline": "commerce",
+   "search_keywords": [
+    "taxation",
+    "mcom",
+    "mcom taxation",
+    "Beta University",
+    "beta online",
+    "beta distance"
+   ],
+   "recommendation_profile": {
+    "career_tracks": [
+     "Finance"
+    ],
+    "budget_bucket": "Under 50K",
+    "difficulty_level": "rigorous",
+    "roi_tags": [
+     "commerce",
+     "finance",
+     "mcom"
+    ]
+   },
+   "normalized_search_keywords": [
+    "beta",
+    "Beta University",
+    "Beta University online",
+    "betaprofessional",
+    "betaprofessionaluniversity",
+    "betaprofessionaluniversityonline",
+    "beta",
+    "beta distance",
+    "beta online",
+    "lpudistance",
+    "lpuonline",
+    "mcom",
+    "mcom taxation",
+    "mcomtaxation",
+    "professional",
+    "taxation"
+   ],
+   "recommendation_attributes": {
+    "working_professional": true,
+    "freshers": true,
+    "requires_work_experience": false,
+    "placement_focused": true,
+    "research_oriented": false,
+    "leadership_focused": false
+   },
+   "career_outcomes": [
+    "Financial Analyst",
+    "Accounts Manager",
+    "Tax Consultant"
+   ],
+   "fee_metadata": {
+    "currency": "INR",
+    "fee_type": "total",
+    "billing_cycle": "total"
+   }
+  }
+ ]
+}

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Iterator
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -11,14 +12,15 @@ from fastapi.testclient import TestClient
 import main as main_module
 from catalog_sync import SyncPayload
 from config import Settings
-from data.loader import SAMPLE_CATALOG_PATH
+
+FIXTURE_CATALOG = Path(__file__).parent / "fixtures" / "catalog.json"
 
 
 @pytest.fixture()
 def sync_client(tmp_path) -> Iterator[TestClient]:
     settings = Settings(
         catalog_url=None,
-        catalog_path=SAMPLE_CATALOG_PATH,
+        catalog_path=FIXTURE_CATALOG,
         redis_url=None,
         crm_webhook_url=None,
         dead_letter_path=tmp_path / "lead-dead-letters.jsonl",

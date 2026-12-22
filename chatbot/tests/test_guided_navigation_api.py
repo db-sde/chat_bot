@@ -1,12 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+from pathlib import Path
+
 import pytest
 from fastapi.testclient import TestClient
 
 import main as main_module
 from config import Settings
-from data.loader import SAMPLE_CATALOG_PATH
+
+FIXTURE_CATALOG = Path(__file__).parent / "fixtures" / "catalog.json"
 
 
 @pytest.fixture(scope="module")
@@ -16,7 +19,7 @@ def guide_client(
     temporary = tmp_path_factory.mktemp("guided-navigation")
     settings = Settings(
         catalog_url=None,
-        catalog_path=SAMPLE_CATALOG_PATH,
+        catalog_path=FIXTURE_CATALOG,
         redis_url=None,
         crm_webhook_url=None,
         dead_letter_path=temporary / "lead-dead-letters.jsonl",
@@ -58,24 +61,24 @@ def test_homepage_context_has_no_catalog_entity(guide_client: TestClient) -> Non
     ("params", "entity_id", "label"),
     [
         (
-            {"page_type": "university", "university": "nmims"},
-            "uni-nmims",
-            "NMIMS Global Access",
+            {"page_type": "university", "university": "alpha"},
+            "uni-alpha",
+            "Alpha University Online",
         ),
         (
-            {"page_type": "course", "university": "nmims", "course": "mca"},
-            "course-nmims-mca",
-            "NMIMS Global Access • MCA",
+            {"page_type": "course", "university": "alpha", "course": "mca"},
+            "course-alpha-mca",
+            "Alpha University Online • MCA",
         ),
         (
             {
                 "page_type": "specialization",
-                "university": "nmims",
+                "university": "alpha",
                 "course": "mca",
                 "specialization": "cloud-computing",
             },
-            "spec-nmims-mca-cloud-computing",
-            "NMIMS Global Access • MCA • Cloud Computing",
+            "spec-alpha-mca-cloud-computing",
+            "Alpha University Online • MCA • Cloud Computing",
         ),
     ],
 )
@@ -98,17 +101,17 @@ def test_simulator_shorthands_resolve_exact_catalog_relationships(
 def test_entity_id_context_derives_all_parent_labels(guide_client: TestClient) -> None:
     response = guide_client.get(
         "/api/widget/guide/context",
-        params={"entity_id": "spec-nmims-mca-cloud-computing"},
+        params={"entity_id": "spec-alpha-mca-cloud-computing"},
     )
 
     assert response.status_code == 200
     assert response.json()["context"] == {
         "page_type": "specialization",
-        "university": "NMIMS Global Access",
+        "university": "Alpha University Online",
         "course": "MCA",
         "specialization": "Cloud Computing",
-        "entity_id": "spec-nmims-mca-cloud-computing",
-        "label": "NMIMS Global Access • MCA • Cloud Computing",
+        "entity_id": "spec-alpha-mca-cloud-computing",
+        "label": "Alpha University Online • MCA • Cloud Computing",
     }
 
 
@@ -117,7 +120,7 @@ def test_information_projection_never_fabricates_absent_publisher_data(
 ) -> None:
     response = guide_client.get(
         "/api/widget/guide/context",
-        params={"entity_id": "spec-nmims-mca-cloud-computing"},
+        params={"entity_id": "spec-alpha-mca-cloud-computing"},
     )
 
     info = response.json()["info"]
@@ -182,7 +185,7 @@ def test_fee_projection_returns_published_backend_plans(
 ) -> None:
     response = guide_client.get(
         "/api/widget/guide/context",
-        params={"entity_id": "course-nmims-bca"},
+        params={"entity_id": "course-alpha-bca"},
     )
 
     assert response.status_code == 200
@@ -213,7 +216,7 @@ def test_fee_projection_returns_published_backend_plans(
 
     mca_response = guide_client.get(
         "/api/widget/guide/context",
-        params={"entity_id": "course-nmims-mca"},
+        params={"entity_id": "course-alpha-mca"},
     )
     assert mca_response.status_code == 200
     mca_fees = mca_response.json()["info"]["fees"]
@@ -245,14 +248,14 @@ def test_fee_projection_returns_published_backend_plans(
 def test_related_records_follow_catalog_links(guide_client: TestClient) -> None:
     course = guide_client.get(
         "/api/widget/guide/context",
-        params={"page_type": "course", "university": "nmims", "course": "mca"},
+        params={"page_type": "course", "university": "alpha", "course": "mca"},
     ).json()
     specialization_ids = {item["id"] for item in course["related"]["specializations"]}
 
     assert specialization_ids == {
-        "spec-nmims-mca-cloud-computing",
+        "spec-alpha-mca-cloud-computing",
     }
-    assert course["related"]["universities"][0]["id"] == "uni-nmims"
+    assert course["related"]["universities"][0]["id"] == "uni-alpha"
     assert all(
         item["category"] == "MCA" for item in course["related"]["alternatives"]
     )
@@ -262,47 +265,47 @@ def test_catalog_picker_endpoints_are_searchable_and_grounded(
     guide_client: TestClient,
 ) -> None:
     universities = guide_client.get(
-        "/api/widget/guide/catalog/universities", params={"q": "nmims"}
+        "/api/widget/guide/catalog/universities", params={"q": "alpha"}
     )
     programs = guide_client.get("/api/widget/guide/catalog/programs")
     courses = guide_client.get(
         "/api/widget/guide/catalog/courses",
-        params={"university": "nmims", "course": "mca"},
+        params={"university": "alpha", "course": "mca"},
     )
     specializations = guide_client.get(
         "/api/widget/guide/catalog/specializations",
-        params={"university": "nmims", "course": "mca", "q": "cloud"},
+        params={"university": "alpha", "course": "mca", "q": "cloud"},
     )
 
     assert universities.status_code == 200
-    assert [item["id"] for item in universities.json()["items"]] == ["uni-nmims"]
+    assert [item["id"] for item in universities.json()["items"]] == ["uni-alpha"]
     university = universities.json()["items"][0]
-    assert university["name"] == "NMIMS Global Access"
+    assert university["name"] == "Alpha University Online"
     assert university["naac_grade"] == "A+"
     assert university["ugc_status"] == "UGC Entitled"
     assert university["program_count"] == 4
 
     assert programs.status_code == 200
     program_items = programs.json()["items"]
-    assert {"MBA", "MCA", "BBA", "MSc AI & ML"}.issubset(
+    assert {"BCA", "MCA", "BBA", "MSc AI & ML"}.issubset(
         {item["name"] for item in program_items}
     )
     assert all(item["provider_count"] > 0 for item in program_items)
 
     assert courses.status_code == 200
-    assert [item["id"] for item in courses.json()["items"]] == ["course-nmims-mca"]
+    assert [item["id"] for item in courses.json()["items"]] == ["course-alpha-mca"]
     assert courses.json()["items"][0]["type"] == "program_card"
 
     assert specializations.status_code == 200
     assert [item["id"] for item in specializations.json()["items"]] == [
-        "spec-nmims-mca-cloud-computing"
+        "spec-alpha-mca-cloud-computing"
     ]
 
 
 def test_compare_reuses_existing_comparison_card(guide_client: TestClient) -> None:
     response = guide_client.post(
         "/api/widget/guide/compare",
-        json={"entity_ids": ["course-lpu-mca", "course-nmims-mca"]},
+        json={"entity_ids": ["course-beta-mca", "course-alpha-mca"]},
     )
 
     assert response.status_code == 200
@@ -310,8 +313,8 @@ def test_compare_reuses_existing_comparison_card(guide_client: TestClient) -> No
     assert payload["type"] == "comparison_card"
     assert payload["title"] == "Compare catalog options"
     assert [item["id"] for item in payload["items"]] == [
-        "course-lpu-mca",
-        "course-nmims-mca",
+        "course-beta-mca",
+        "course-alpha-mca",
     ]
     assert payload["verdict"]
     labels = {fact["label"] for fact in payload["items"][0]["facts"]}
@@ -322,10 +325,10 @@ def test_compare_reuses_existing_comparison_card(guide_client: TestClient) -> No
     "body",
     [
         {},
-        {"entity_ids": ["course-lpu-mca"]},
-        {"entity_ids": ["course-lpu-mca"] * 2},
-        {"entity_ids": ["course-lpu-mca", 7]},
-        ["course-lpu-mca", "course-nmims-mca"],
+        {"entity_ids": ["course-beta-mca"]},
+        {"entity_ids": ["course-beta-mca"] * 2},
+        {"entity_ids": ["course-beta-mca", 7]},
+        ["course-beta-mca", "course-alpha-mca"],
     ],
 )
 def test_compare_rejects_invalid_operand_shapes(
@@ -340,7 +343,7 @@ def test_compare_rejects_invalid_operand_shapes(
 def test_compare_returns_not_found_for_unknown_exact_id(guide_client: TestClient) -> None:
     response = guide_client.post(
         "/api/widget/guide/compare",
-        json={"entity_ids": ["course-lpu-mca", "not-a-catalog-id"]},
+        json={"entity_ids": ["course-beta-mca", "not-a-catalog-id"]},
     )
 
     assert response.status_code == 404
@@ -378,7 +381,7 @@ def test_guided_tool_endpoint_accepts_only_activeflow_tokens(
 ) -> None:
     context = guide_client.get(
         "/api/widget/guide/context",
-        params={"page_type": "course", "entity_id": "course-nmims-mca"},
+        params={"page_type": "course", "entity_id": "course-alpha-mca"},
     ).json()
     session_id = context["session_id"]
 
@@ -388,7 +391,7 @@ def test_guided_tool_endpoint_accepts_only_activeflow_tokens(
             "session_id": session_id,
             "command": "tool:roi",
             "page_type": "course",
-            "entity_id": "course-nmims-mca",
+            "entity_id": "course-alpha-mca",
         },
     )
     assert started.status_code == 200
@@ -411,7 +414,7 @@ def test_guided_tool_endpoint_accepts_only_activeflow_tokens(
 
     rejected = guide_client.post(
         "/api/widget/guide/tool",
-        json={"session_id": session_id, "command": "Tell me about NMIMS"},
+        json={"session_id": session_id, "command": "Tell me about Alpha University"},
     )
     assert rejected.status_code == 422
 
@@ -423,7 +426,7 @@ def test_entity_pool_actions_are_valid_on_the_surface_that_rendered_them(
         "/api/widget/guide/context",
         params={
             "page_type": "specialization",
-            "entity_id": "spec-nmims-mca-cloud-computing",
+            "entity_id": "spec-alpha-mca-cloud-computing",
         },
     ).json()
     opening = context["opening"]
@@ -437,7 +440,7 @@ def test_entity_pool_actions_are_valid_on_the_surface_that_rendered_them(
         json={
             "session_id": context["session_id"],
             "page_type": "specialization",
-            "entity_id": "spec-nmims-mca-cloud-computing",
+            "entity_id": "spec-alpha-mca-cloud-computing",
             "surface": eligibility["surface"],
             "config_version": eligibility["config_version"],
             "completed_chip_id": "eligibility",
@@ -455,7 +458,7 @@ def test_entity_pool_actions_are_valid_on_the_surface_that_rendered_them(
         json={
             "session_id": context["session_id"],
             "page_type": "specialization",
-            "entity_id": "spec-nmims-mca-cloud-computing",
+            "entity_id": "spec-alpha-mca-cloud-computing",
             "surface": pooled["surface"],
             "config_version": pooled["config_version"],
             "completed_chip_id": pooled["chip_id"],
@@ -474,7 +477,7 @@ def test_existing_lead_bypasses_tool_gate_and_reveal_actions_are_routable(
 ) -> None:
     context = guide_client.get(
         "/api/widget/guide/context",
-        params={"page_type": "course", "entity_id": "course-nmims-mca"},
+        params={"page_type": "course", "entity_id": "course-alpha-mca"},
     ).json()
     session_id = context["session_id"]
     captured = guide_client.post(
@@ -495,7 +498,7 @@ def test_existing_lead_bypasses_tool_gate_and_reveal_actions_are_routable(
             "session_id": session_id,
             "command": "tool:roi",
             "page_type": "course",
-            "entity_id": "course-nmims-mca",
+            "entity_id": "course-alpha-mca",
             "request_id": "audit-roi-start",
         },
     ).json()["response"]
@@ -513,7 +516,7 @@ def test_existing_lead_bypasses_tool_gate_and_reveal_actions_are_routable(
                 "session_id": session_id,
                 "command": action["message"],
                 "page_type": "course",
-                "entity_id": "course-nmims-mca",
+                "entity_id": "course-alpha-mca",
                 "request_id": f"audit-roi-answer-{turn}",
             },
         )
@@ -526,7 +529,7 @@ def test_existing_lead_bypasses_tool_gate_and_reveal_actions_are_routable(
             "session_id": session_id,
             "command": "tool:continue",
             "page_type": "course",
-            "entity_id": "course-nmims-mca",
+            "entity_id": "course-alpha-mca",
             "request_id": "audit-roi-continue",
         },
     )

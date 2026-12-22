@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import asyncio
+from pathlib import Path
 from typing import Any
 
 import pytest
 
-from data.loader import SAMPLE_CATALOG_PATH, CatalogStore
+from data.loader import CatalogStore
 from presentation.chips import catalog_chip_context
 from presentation.guided_navigation import guide_context
+
+FIXTURE_CATALOG = Path(__file__).parent / "fixtures" / "catalog.json"
 
 
 def _university(**extra: Any) -> dict[str, Any]:
@@ -119,8 +122,8 @@ def test_chip_and_answer_agree_on_synthetic_records(
     assert result["info"]["validity"]["available"] is True
 
 
-def test_chip_and_answer_agree_for_every_entity_in_the_sample_catalog() -> None:
-    catalog = asyncio.run(CatalogStore(catalog_path=SAMPLE_CATALOG_PATH).load())
+def test_chip_and_answer_agree_for_every_entity_in_the_fixture_catalog() -> None:
+    catalog = asyncio.run(CatalogStore(catalog_path=FIXTURE_CATALOG).load())
     checked = 0
     for entity_id, entity in catalog.entities.items():
         context = catalog_chip_context(entity, catalog)

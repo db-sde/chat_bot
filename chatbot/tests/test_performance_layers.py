@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -10,13 +11,15 @@ from fastapi.testclient import TestClient
 from redis.exceptions import ResponseError
 
 from config import Settings
-from data.loader import SAMPLE_CATALOG_PATH, CatalogStore
+from data.loader import CatalogStore
 from main import app
 from presentation.guided_navigation import guide_context
 from response.cards import iter_catalog_entities, related_specialization_names
 from session import store as store_module
 from session.state import ConversationState
 from session.store import SessionStore
+
+FIXTURE_CATALOG = Path(__file__).parent / "fixtures" / "catalog.json"
 
 
 class NoMemoStore(CatalogStore):
@@ -26,8 +29,8 @@ class NoMemoStore(CatalogStore):
 
 
 @pytest.fixture(scope="module")
-def sample_records() -> list[dict[str, Any]]:
-    loaded = asyncio.run(CatalogStore(catalog_path=SAMPLE_CATALOG_PATH).load())
+def fixture_records() -> list[dict[str, Any]]:
+    loaded = asyncio.run(CatalogStore(catalog_path=FIXTURE_CATALOG).load())
     return loaded.export_records()
 
 
@@ -46,11 +49,11 @@ def _course(entity_id: str, **extra: Any) -> dict[str, Any]:
 
 
 def test_guide_context_is_identical_with_and_without_snapshot_memo(
-    sample_records: list[dict[str, Any]],
+    fixture_records: list[dict[str, Any]],
 ) -> None:
-    memoised = CatalogStore(records=sample_records)
-    reference = NoMemoStore(records=sample_records)
-    assert len(memoised) == len(reference) > 50
+    memoised = CatalogStore(records=fixture_records)
+    reference = NoMemoStore(records=fixture_records)
+    assert len(memoised) == len(reference) > 10
 
     for entity_id in memoised.entities:
         # Twice: the second call is served from the cache and must still match.
@@ -61,10 +64,10 @@ def test_guide_context_is_identical_with_and_without_snapshot_memo(
 
 
 def test_related_specialization_names_match_with_and_without_memo(
-    sample_records: list[dict[str, Any]],
+    fixture_records: list[dict[str, Any]],
 ) -> None:
-    memoised = CatalogStore(records=sample_records)
-    reference = NoMemoStore(records=sample_records)
+    memoised = CatalogStore(records=fixture_records)
+    reference = NoMemoStore(records=fixture_records)
     for entity_id, entity in memoised.entities.items():
         expected = related_specialization_names(reference.get_entity(entity_id), reference)
         assert related_specialization_names(entity, memoised) == expected
